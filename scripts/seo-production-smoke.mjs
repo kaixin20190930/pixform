@@ -6,6 +6,8 @@ const initialSitemap = await fetch(`${base}/sitemap.xml`).then(r => r.text());
 const coloringPublished = initialSitemap.includes(`${canonicalOrigin}/photo-to-coloring-page</loc>`);
 if (coloringPublished) canonicalPaths.push("/photo-to-coloring-page");
 if(initialSitemap.includes(`${canonicalOrigin}/text-remover</loc>`))canonicalPaths.push("/text-remover");
+const antigravityGuidePublished = initialSitemap.includes(`${canonicalOrigin}/nano-banana-3-antigravity</loc>`);
+if (antigravityGuidePublished) canonicalPaths.push("/nano-banana-3-antigravity");
 const retiredClaims = /without signup|without an account|no signup|no account|per IP|per hour|attempts per|attempts\s*\/\s*hour/i;
 
 function assert(condition, message) {
@@ -67,6 +69,7 @@ assert(!/href="[^"#]*\?style=/.test(mainHtml(pages.get("/"))), "homepage still e
 
 const expectedFaqCounts = new Map([["/", 8], ["/face-swap", 9], ["/pricing", 8], ["/multiple-face-swap", 9]]);
 if (coloringPublished) expectedFaqCounts.set("/photo-to-coloring-page", 8);
+if (antigravityGuidePublished) expectedFaqCounts.set("/nano-banana-3-antigravity", 6);
 for (const path of expectedFaqCounts.keys()) {
   const main = mainHtml(pages.get(path));
   const faq = jsonLd(main).find((entry) => entry?.["@type"] === "FAQPage");
@@ -86,6 +89,17 @@ for (const path of expectedFaqCounts.keys()) {
     assert(entry.name === visibleFaqs[index].name, `${path} FAQ ${index + 1} question text differs from JSON-LD`);
     assert(entry.acceptedAnswer?.text === visibleFaqs[index].text, `${path} FAQ ${index + 1} answer text differs from JSON-LD`);
   });
+}
+if (antigravityGuidePublished) {
+  const html = pages.get("/nano-banana-3-antigravity");
+  const main = mainHtml(html);
+  const schema = jsonLd(main);
+  assert(html.includes("<title>How to Use Nano Banana 3 in Google Antigravity</title>"), "Antigravity guide has the wrong title");
+  assert(schema.some((entry) => entry?.["@type"] === "Article"), "Antigravity guide is missing Article structured data");
+  assert(!schema.some((entry) => entry?.["@type"] === "WebApplication" || entry?.["@type"] === "HowTo"), "Antigravity guide must remain a documentation-based article");
+  assert(main.includes('href="https://antigravity.google/blog/nano-banana-3/"'), "Antigravity guide is missing its official source");
+  assert(main.includes('href="/pricing"') && !retiredClaims.test(textContent(main)), "Antigravity guide has inconsistent product copy");
+  assert(pages.get("/about").includes('href="/nano-banana-3-antigravity"'), "About page is missing the guide entry");
 }
 if (coloringPublished) {
   for (const path of ["/", "/face-swap"]) assert(pages.get(path).includes('href="/photo-to-coloring-page"'), `${path} is missing the coloring-page link`);

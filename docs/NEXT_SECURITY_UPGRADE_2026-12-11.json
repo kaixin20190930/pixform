@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "status": "security_patch_and_minimal_local_validation_passed_not_deployed",
+  "scope": "Next.js patch upgrade and independent Nano Banana 3 guide only; existing clothes, redirect and operations changes are retained unstaged.",
+  "dependency_change": {
+    "next_before": "16.4.2",
+    "next_after": "16.4.5",
+    "manifest": "16.4.5 (exact pin)",
+    "related_packages": "Only Next.js, @next/env and matching optional SWC packages changed in the lockfile.",
+    "react": "19.3.1 unchanged",
+    "react_dom": "19.3.1 unchanged",
+    "opennext_cloudflare": "1.20.12 unchanged",
+    "adapter_peer_requirement": ">=15.5.28 <16 || >=16.4.1",
+    "npm_registry": "https://registry.npmjs.org"
+  },
+  "security_evidence": {
+    "source": "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk",
+    "before_checked_at": "2026-12-11T13:51:41.219Z",
+    "after_checked_at": "2026-12-11T14:06:02.234Z",
+    "next_advisories_before": [
+      {
+        "id": 1247486,
+        "url": "https://github.com/advisories/GHSA-mfr8-8qww-v76h",
+        "title": "Next.js: Information disclosure across root params when a 'use cache' function is called through unstable_cache()",
+        "severity": "moderate",
+        "vulnerable_versions": ">=16.3.0 <=16.4.4",
+        "cwe": [
+          "CWE-362"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        }
+      },
+      {
+        "id": 1247712,
+        "url": "https://github.com/advisories/GHSA-vc7v-qv4w-wrv8",
+        "title": "Next.js: Cache leak across root param values in nested 'use cache' functions via delayed inner stream metadata",
+        "severity": "moderate",
+        "vulnerable_versions": ">=16.2.0 <=16.4.4",
+        "cwe": [
+          "CWE-362"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        }
+      },
+      {
+        "id": 1248078,
+        "url": "https://github.com/advisories/GHSA-7qx7-33qx-rqx2",
+        "title": "Next.js: SVG rejection bypass in the image optimization",
+        "severity": "moderate",
+        "vulnerable_versions": ">=16.0.0 <=16.4.4",
+        "cwe": [
+          "CWE-1287"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        }
+      },
+      {
+        "id": 1248080,
+        "url": "https://github.com/advisories/GHSA-f3mh-rxg3-f5g2",
+        "title": "Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes",
+        "severity": "moderate",
+        "vulnerable_versions": ">=16.0.0 <=16.4.4",
+        "cwe": [
+          "CWE-200",
+          "CWE-201"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        }
+      },
+      {
+        "id": 1248083,
+        "url": "https://github.com/advisories/GHSA-pc58-hwjq-p385",
+        "title": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses",
+        "severity": "moderate",
+        "vulnerable_versions": ">=16.0.0 <=16.4.4",
+        "cwe": [
+          "CWE-444"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        }
+      },
+      {
+        "id": 1248084,
+        "url": "https://github.com/advisories/GHSA-rhh4-g77r-r9qj",
+        "title": "Next.js: Cross-user cache disclosure and poisoning in Next.js use cache with binary arguments",
+        "severity": "moderate",
+        "vulnerable_versions": ">=16.0.0 <=16.4.4",
+        "cwe": [
+          "CWE-694"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        }
+      },
+      {
+        "id": 1248085,
+        "url": "https://github.com/advisories/GHSA-vvgp-ww4w-46vf",
+        "title": "Next.js: Cache poisoning of shared fallback shells in Cache Components via request-supplied placeholder route params",
+        "severity": "moderate",
+        "vulnerable_versions": ">=16.4.0 <=16.4.4",
+        "cwe": [
+          "CWE-349"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        }
+      }
+    ],
+    "next_advisories_after": [],
+    "react_and_react_dom_advisories_after": {
+      "react": [],
+      "react-dom": []
+    },
+    "patch_release": "https://github.com/vercel/next.js/releases/tag/v16.4.5",
+    "meaning": "At check time these exact installed versions have no entries in the official bulk advisory response. This is not a claim that the entire dependency tree is vulnerability-free."
+  },
+  "validation": {
+    "cloudflare_build": {
+      "command": "npm run cf:build",
+      "exit_code": 0,
+      "next_version": "16.4.5",
+      "typescript": "passed during build",
+      "next_security_warning": false,
+      "adapter_bundle": "Completed: .open-next/worker.js",
+      "nonblocking_warning": "Existing generated PNG encoder nullish-coalescing warning; not modified for this task."
+    },
+    "existing_seo_tests": {
+      "command": "node --experimental-strip-types --test tests/seo.test.ts",
+      "passed": 3,
+      "failed": 0,
+      "scope_note": "Tests run against current working checkout, including prior unstaged redirect implementation; those prior changes are not newly committed in this scope."
+    },
+    "guide_http": {
+      "date": "2026-12-11",
+      "next": "16.4.5",
+      "status": "passed",
+      "http": 200,
+      "canonical": "https://pixform.ai/nano-banana-3-antigravity",
+      "faq_count": 6,
+      "faq_exact_match": true,
+      "schema": [
+        "Article",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "about_inbound": true,
+      "sitemap_inclusion": true,
+      "trailing_slash_redirect": 308,
+      "disclosure_present": true,
+      "production_deployed": false
+    },
+    "visual_review": "Desktop/mobile review from guide acceptance retained; no rendering changes to tutorial in this upgrade, so no duplicate visual/browser/model tests.",
+    "git_scope": "Only tutorial-related changes to shared sitemap and smoke files staged; unrelated working-tree modifications preserved."
+  },
+  "tooling_notes": [
+    "The configured npm mirror did not support the audit endpoint. The official npm registry supplied advisory evidence and the patch package; global npm configuration was not changed.",
+    "The Next upgrade helper could not resolve its canary tooling from the configured mirror. Installed the explicit stable 16.4.5 patch after checking its published package, advisory ranges and adapter compatibility.",
+    "Broader npm audit output also contained pre-existing dependency warnings. No blanket npm audit fix or unrelated dependency upgrades were performed."
+  ],
+  "prohibited_actions": {
+    "production_deployed": false,
+    "model_calls": 0,
+    "payments": 0,
+    "new_model_or_auth_features": false
+  },
+  "remaining": [
+    "Production remains on its current deployment until a separately authorized deployment.",
+    "The actual Antigravity interface walkthrough and genuine screenshots are still pending; retain the documentation-based disclosure.",
+    "Existing unrelated working-tree modifications remain outside this commit."
+  ]
+}

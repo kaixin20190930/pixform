@@ -17,6 +17,8 @@ export default function About() {
     <p>A new account starts with <strong>10 free credits</strong> after signing in with Google — no credit card and no trial timer. Image to Image costs 1 credit per image, and Face Swap costs 2 per successful swap. When the free credits run out, <Link href="/pricing">Pro and credit packs</Link> add more; failed generations are refunded automatically.</p>
     <h2>What to expect</h2>
     <p>AI can surprise you, and it can also change details you wanted to keep. Pixform is for creative reinterpretation, not guaranteed likeness or precise restoration. Always review the result before sharing it, and keep the original — it stays yours.</p>
+    <h2>Guides</h2>
+    <p>For a separate project-asset workflow, read our independent <Link href="/nano-banana-3-antigravity">guide to Nano Banana 3 in Google Antigravity</Link>. It explains Google’s announcement and includes suggested prompts; Pixform does not provide access to that model.</p>
     <h2>Contact</h2>
     <p>Questions or feedback? Email <a href="mailto:hello@pixform.ai">hello@pixform.ai</a>. We read everything.</p>
   </main>;

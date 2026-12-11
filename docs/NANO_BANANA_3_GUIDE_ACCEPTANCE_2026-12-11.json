@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "status": "implemented_local_acceptance_passed_not_deployed",
+  "route": "/nano-banana-3-antigravity",
+  "planned_production_url": "https://pixform.ai/nano-banana-3-antigravity",
+  "local_preview": "http://127.0.0.1:3028/nano-banana-3-antigravity",
+  "input": "User attachment 7a8dcdbb-7edb-4217-8810-b48bacd3eeb3/Pasted text.txt",
+  "source_review": {
+    "url": "https://antigravity.google/blog/nano-banana-3/",
+    "publisher": "Google Antigravity",
+    "published": "2026-12-08",
+    "checked": "2026-12-11",
+    "verified_scope": [
+      "Rollout through the built-in image-generation subagent",
+      "Described visuals or existing workspace images as references",
+      "Transparent-background assets and generated assets in the project",
+      "Reference brand visuals, HEX colors and named fonts",
+      "Personal Google Account rollout with no extra setup described"
+    ],
+    "not_verified": [
+      "Specific menu labels, button sequence or current account availability",
+      "First-hand execution of the three suggested prompts",
+      "Generation quotas, universal dimensions/formats or output rights",
+      "User-supplied keyword volumes, KD and referring-domain estimates"
+    ]
+  },
+  "implementation": {
+    "files": [
+      "app/nano-banana-3-antigravity/page.tsx",
+      "app/nano-banana-3-antigravity/page.module.css",
+      "app/about/page.tsx",
+      "app/sitemap.ts",
+      "scripts/seo-production-smoke.mjs"
+    ],
+    "page_kind": "Independent documentation-based guide, not a tool integration or first-hand walkthrough",
+    "title": "How to Use Nano Banana 3 in Google Antigravity",
+    "h1": "How to Use Nano Banana 3 in Antigravity",
+    "description": "Learn to use Nano Banana 3 in Google Antigravity for project visuals and transparent assets, with prompts, reference-image tips and availability notes.",
+    "description_characters": 151,
+    "visible_words_approx": 1222,
+    "faq_count": 6,
+    "workflow_steps": 5,
+    "prompt_examples": 3,
+    "schema": [
+      "Article",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "canonical": "https://pixform.ai/nano-banana-3-antigravity",
+    "inbound_link": "/about Guides section",
+    "outbound_links": [
+      "Official Google announcement",
+      "Pixform homepage",
+      "Pixform pricing"
+    ],
+    "homepage_changed_by_this_task": false,
+    "existing_uncommitted_work_preserved": true,
+    "unverified_screenshots_or_results_created": false,
+    "publication_date_claimed": false,
+    "editorial_disclosure": "Visible note says the workflow follows Google's documentation and neither the interface walkthrough nor prompts have been tested in Antigravity."
+  },
+  "validation": {
+    "next_installed_guides_read": [
+      "node_modules/next/dist/docs/01-app/01-getting-started/03-layouts-and-pages.md",
+      "node_modules/next/dist/docs/01-app/01-getting-started/14-metadata-and-og-images.md"
+    ],
+    "typecheck": "passed",
+    "seo_source_audit": "passed,77files",
+    "next_build": {
+      "version": "16.4.5",
+      "command": "npm run cf:build",
+      "exit_code": 0,
+      "result": "Next compilation, TypeScript and Cloudflare adapter bundle passed; prior16.4.2security warning resolved.",
+      "security_warning": false,
+      "dependency_upgrade_performed": true,
+      "security_upgrade_report": "docs/NEXT_SECURITY_UPGRADE_2026-12-11.json"
+    },
+    "local_http": {
+      "status": 200,
+      "crawlable_html": true,
+      "production_canonical_correct": true,
+      "robots_meta": "index, follow",
+      "h1_count": 1,
+      "faq_visible_and_jsonld_exact_match": true,
+      "schema_types_correct": true,
+      "official_source_present": true,
+      "pricing_link_present": true,
+      "retired_claim_scan": "passed",
+      "toc_targets_valid": 6,
+      "about_inbound_link": true,
+      "sitemap_contains_guide": true,
+      "trailing_slash": {
+        "status": 308,
+        "location": "/nano-banana-3-antigravity"
+      },
+      "robots_public_paths_allowed": true,
+      "local_sitemap_count": 7,
+      "local_sitemap_note": "Plain next start has no Cloudflare feature flags loaded. Optional existing tools are absent from this local sitemap; this is not a production sitemap count or a release status change."
+    },
+    "browser": {
+      "desktop": {
+        "viewport_width": 1728,
+        "document_width": 1728,
+        "article_width": 796,
+        "visual_review": "passed"
+      },
+      "mobile": {
+        "viewport_width": 390,
+        "document_width": 390,
+        "article_width": 350,
+        "visual_review": "passed"
+      },
+      "toc_faq_anchor": "passed,#faq",
+      "faq_expand": "passed,Can I use Nano Banana 3 through Pixform?",
+      "viewport_restored": true,
+      "antigravity_interface_test": "not performed; local Pixform preview is not an Antigravity screenshot"
+    },
+    "react_review": "Server component, no new client bundle or remote runtime fetch, same-source FAQ render/schema, semantic headings/nav/details, keyboard focus inherited, responsive layout checked.",
+    "production_smoke_for_guide": "Prepared conditional discovery and FAQ/Article/source/inbound checks; not claimed as live acceptance because the new page has not been deployed.",
+    "local_http_after_security_upgrade": {
+      "date": "2026-12-11",
+      "next": "16.4.5",
+      "status": "passed",
+      "http": 200,
+      "canonical": "https://pixform.ai/nano-banana-3-antigravity",
+      "faq_count": 6,
+      "faq_exact_match": true,
+      "schema": [
+        "Article",
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "about_inbound": true,
+      "sitemap_inclusion": true,
+      "trailing_slash_redirect": 308,
+      "disclosure_present": true,
+      "production_deployed": false
+    }
+  },
+  "before_publication": [
+    "Complete the attachment's actual Antigravity interface walkthrough and genuine screenshots before calling this a tested walkthrough; otherwise retain the current documentation-based disclosure.",
+    "Deploy only as the independent guide; do not imply Nano Banana3 is available through Pixform.",
+    "After authorized deployment, run the existing production smoke and confirm the sitemap has10released URLs; update the confirmed count in the existing health automation using actual release evidence.",
+    "Observe actual GSC query/page impressions and clicks after publication; user-reported broad-keyword volume is not this guide's verified opportunity. No new automation or indexing submission was performed here.",
+    "Keep prior unrelated working-tree changes separate when reviewing or deploying; the targeted commit does not include them."
+  ],
+  "external_actions": {
+    "production_deployed": false,
+    "git_committed_or_pushed": false,
+    "model_calls": 0,
+    "payments": 0,
+    "gsc_submissions": 0,
+    "new_scheduled_tasks": 0
+  }
+}
