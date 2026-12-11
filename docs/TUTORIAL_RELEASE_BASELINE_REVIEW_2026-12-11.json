@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "status": "reviewed_release_not_yet_reconciled_or_deployed",
+  "git_head": "6a2f221d4e511326828e91308325d4dc51ed5aac",
+  "branch": "main",
+  "live_checks": [
+    {
+      "url": "https://pixform.ai/sitemap.xml",
+      "status": 200,
+      "count": 9,
+      "contains_clothes": true,
+      "contains_old_face_swap": false,
+      "contains_guide": false
+    },
+    {
+      "url": "https://pixform.ai/face-swap",
+      "status": 301,
+      "location": "https://pixform.ai/multiple-face-swap"
+    },
+    {
+      "url": "https://pixform.ai/ai-clothes-swap",
+      "status": 200,
+      "canonical": "https://pixform.ai/ai-clothes-swap"
+    },
+    {
+      "url": "https://pixform.ai/nano-banana-3-antigravity",
+      "status": 404,
+      "expected": "Not released"
+    }
+  ],
+  "sources": [
+    "Direct read-only HTTP requests on 2026-12-11",
+    "docs/CLOTHES_SWAP_PRODUCTION_ACCEPTANCE_2026-11-20.json",
+    "git show HEAD and git diff"
+  ],
+  "findings": [
+    {
+      "area": "Old face URL migration",
+      "head": "No 301 in next.config.ts or worker; sitemap still includes /face-swap",
+      "working_tree": "301 in next.config.ts and worker/lib/canonical-url.ts; old URL removed from sitemap",
+      "production": "301 and old URL absent from sitemap",
+      "release_action": "Preserve together in the reviewed release snapshot"
+    },
+    {
+      "area": "Clothes tool",
+      "head": "Clothes routes/components/libs untracked; CLOTHES_ENABLED flag and rate/polling/navigation integration missing from HEAD",
+      "working_tree": "Complete clothes files and integration present, 10 credits, CLOTHES_ENABLED=true",
+      "production": "Page is 200; prior production acceptance records 10-credit flow",
+      "release_action": "Preserve routes, model/job/credit integration, flags and published entry points together; do not deploy clean main alone"
+    },
+    {
+      "area": "Tutorial and security fix",
+      "head": "Tutorial and exact Next 16.4.5 dependency committed in 6a2f221",
+      "working_tree": "Additional real account test evidence and editorial corrections pending",
+      "production": "Tutorial 404; running framework version not queried",
+      "release_action": "Include updated tutorial and evidence after successful generation acceptance; do not claim security patch live before deployment"
+    }
+  ],
+  "reviewed_candidate_files": [
+    {
+      "path": "app/api/account/credits/route.ts",
+      "tracked": true,
+      "sha256": "c614a8d246013ef963febaf124bb3a1b4c4af79b7131d387da142e7c3ced6a89"
+    },
+    {
+      "path": "app/layout.tsx",
+      "tracked": true,
+      "sha256": "3dfd85772a08b21375c44b791956da627e15658a58e21fb9a44208a7e0b3c188"
+    },
+    {
+      "path": "app/multiple-face-swap/page.tsx",
+      "tracked": true,
+      "sha256": "db98a9d8ecf6afa9ec233b8f283cd2b3f59fb8c25f36e3b7a28e074b7d20a8d2"
+    },
+    {
+      "path": "app/page.tsx",
+      "tracked": true,
+      "sha256": "b3e09a74a60aab6c6fac0a8a68d142c41c52a4ee005fa83a3f7116b99109c7f8"
+    },
+    {
+      "path": "app/photo-to-coloring-page/page.tsx",
+      "tracked": true,
+      "sha256": "9c319250f492949188613c1bfc66eb2090a4b1fb217a2de5d5a3ef8415766366"
+    },
+    {
+      "path": "app/pricing/page.tsx",
+      "tracked": true,
+      "sha256": "3c65affbd8d37fb504538f4cdb397e8bc93f3415b3cc7af0b81f9237fd3c3b3f"
+    },
+    {
+      "path": "app/privacy/page.tsx",
+      "tracked": true,
+      "sha256": "b161f0b823b3f5fcabe7df2ce54af1f20661cab23fdbbc0ce2b7de24c1c8f947"
+    },
+    {
+      "path": "app/sitemap.ts",
+      "tracked": true,
+      "sha256": "522ceee887948b93980f8dbc1ca547ed0bfb41d06f304a553a9f0c02c4c9dced"
+    },
+    {
+      "path": "app/text-remover/page.tsx",
+      "tracked": true,
+      "sha256": "2b73fc3d97fcf96cdf9285c345310bd11850bca79ae4bb9f0a87a8f90feb025d"
+    },
+    {
+      "path": "lib/billing/catalog.ts",
+      "tracked": true,
+      "sha256": "c7157075a7dd05a8d193b974dd800be9dfbd71ee27f02af6717e583fe34efe49"
+    },
+    {
+      "path": "lib/canonical-url.ts",
+      "tracked": true,
+      "sha256": "66fc9977e04e573747dedbb4689ab89ed02e3c81f17dccfd686f0ff7af75483e"
+    },
+    {
+      "path": "lib/cloudflare.ts",
+      "tracked": true,
+      "sha256": "f28a6c111150d58d4d42a4205d9bcd574754a309a2aca8c620ffd3d738e005e8"
+    },
+    {
+      "path": "lib/jobs.ts",
+      "tracked": true,
+      "sha256": "eb4e9cece4399d9143335e34088aeca5e7ee01475ef1f19f1c05f80a23f2ed1d"
+    },
+    {
+      "path": "lib/multiple-face-content.ts",
+      "tracked": true,
+      "sha256": "e893e210a93941a5f87c3fec47f025c597ebcef53f3ebeac1dabf11a6275d5e4"
+    },
+    {
+      "path": "next.config.ts",
+      "tracked": true,
+      "sha256": "532b8f32ceb63b1c4a07d1a87024ce8cf0ac71f419d351286bc245996e47f5f8"
+    },
+    {
+      "path": "scripts/seo-production-smoke.mjs",
+      "tracked": true,
+      "sha256": "5405bddff7a15baefaa22228c8191ee688603c34db883317ffb41aaf806633cf"
+    },
+    {
+      "path": "tests/seo.test.ts",
+      "tracked": true,
+      "sha256": "3b6f01678ec4dd0b011c66cfb70c603311221983dee5c67cf8135b99fa4053e4"
+    },
+    {
+      "path": "worker.ts",
+      "tracked": true,
+      "sha256": "2c28e2a6ade50937e54acd97e8bc0b4495bed94d7fef46f20a893a2ba27a1812"
+    },
+    {
+      "path": "wrangler.jsonc",
+      "tracked": true,
+      "sha256": "37d72f5c00025cd92467676ad994ca546b81a25fedced5a8ef63c954c6b67822"
+    },
+    {
+      "path": "app/ai-clothes-swap/page.tsx",
+      "tracked": false,
+      "sha256": "188eae0c37e493322e67762507ec59d4def6b07c25660b92ae46bc3bdcf3643b"
+    },
+    {
+      "path": "app/api/ai-clothes-swap/route.ts",
+      "tracked": false,
+      "sha256": "3638957c8016799ed8e7756ca84d54ca2963857e2b914edb0058aa8495723f01"
+    },
+    {
+      "path": "components/ClothesStudio.tsx",
+      "tracked": false,
+      "sha256": "2e735c67497507aeaacd5d4ebc1104c9777435adb8b5e3e7a57d7e474cef8039"
+    },
+    {
+      "path": "lib/clothes-config.ts",
+      "tracked": false,
+      "sha256": "d146e2954173e958bc00735dcfde8bf4ea5cb30b7f78a68b6fe7eb7cf64d6665"
+    },
+    {
+      "path": "lib/clothes-content.ts",
+      "tracked": false,
+      "sha256": "e8ea3734a298ed592f7d1c049229e6d3ab726cf37f0458a015a050d525a12eca"
+    },
+    {
+      "path": "lib/clothes-image.ts",
+      "tracked": false,
+      "sha256": "2dd8d5474bce0ea3d7aa17684078c7bb3610c2da017618521da022a2ddb78919"
+    },
+    {
+      "path": "lib/clothes-jobs.ts",
+      "tracked": false,
+      "sha256": "f10395cec3cafb740a52b8b823da024aac44002bbb0107f76ed36d1ec1b4a6d4"
+    },
+    {
+      "path": "tests/clothes.test.ts",
+      "tracked": false,
+      "sha256": "1b80a7de9f702f865bbeacb5aede790dda2bf83cb4e045a5f1a6f4940aa4ce70"
+    }
+  ],
+  "excluded_from_release_review": [
+    "Operations queue/config/material changes",
+    "Unrelated historical model validation fixtures/reports",
+    "Ignored credentials, caches and local test workspace"
+  ],
+  "limitations": [
+    "No byte-for-byte comparison with remote Worker code or runtime secrets; live behavior and historical acceptance are the evidence",
+    "Hash manifest records reviewed local file state, not a release commit",
+    "No automatic git add/commit, no production deployment or resource changes"
+  ],
+  "release_sitemap_expected": 10
+}

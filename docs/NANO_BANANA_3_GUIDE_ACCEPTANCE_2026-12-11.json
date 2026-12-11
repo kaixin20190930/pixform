@@ -1,7 +1,7 @@
 {
   "date": "2026-12-11",
   "timezone": "Asia/Shanghai",
-  "status": "implemented_local_acceptance_passed_not_deployed",
+  "status": "local_page_ready_real_generation_blocked_by_account_not_deployed",
   "route": "/nano-banana-3-antigravity",
   "planned_production_url": "https://pixform.ai/nano-banana-3-antigravity",
   "local_preview": "http://127.0.0.1:3028/nano-banana-3-antigravity",
@@ -58,7 +58,8 @@
     "existing_uncommitted_work_preserved": true,
     "unverified_screenshots_or_results_created": false,
     "publication_date_claimed": false,
-    "editorial_disclosure": "Visible note says the workflow follows Google's documentation and neither the interface walkthrough nor prompts have been tested in Antigravity."
+    "editorial_disclosure": "Desktop 2.39.0 signed-in prompt submission attempted once; Gemini Code Assist location eligibility error stopped the agent before image generation. Two real screenshots shown; successful generation, references, refinement, transparency and saved asset remain unverified.",
+    "real_screenshots_added": 2
   },
   "validation": {
     "next_installed_guides_read": [
@@ -136,21 +137,52 @@
       "trailing_slash_redirect": 308,
       "disclosure_present": true,
       "production_deployed": false
+    },
+    "latest_revision_checks": {
+      "date": "2026-12-11",
+      "next": "16.4.5",
+      "cloudflare_build": "passed",
+      "http": 200,
+      "canonical": "https://pixform.ai/nano-banana-3-antigravity",
+      "robots": "index, follow",
+      "faq_count": 6,
+      "faq_questions_and_answers_exact": true,
+      "evidence_assets": [
+        {
+          "path": "/guides/antigravity/01-generation-prompt.png",
+          "status": 200,
+          "bytes": 279218,
+          "sha256": "6a6ca9619347b42db3311f7fce2b87bbcbf0d4725d2dbfc16c728d2dec72bf65"
+        },
+        {
+          "path": "/guides/antigravity/02-region-eligibility-error.png",
+          "status": 200,
+          "bytes": 391872,
+          "sha256": "47d75302d39d993405ed3da958f4d7238a43a9b7d276a3afcbae70ec352bf0d7"
+        }
+      ],
+      "test_failure_disclosure": true,
+      "about_inbound": true,
+      "sitemap_contains_guide": true,
+      "production_deployed": false
     }
   },
   "before_publication": [
-    "Complete the attachment's actual Antigravity interface walkthrough and genuine screenshots before calling this a tested walkthrough; otherwise retain the current documentation-based disclosure.",
-    "Deploy only as the independent guide; do not imply Nano Banana3 is available through Pixform.",
-    "After authorized deployment, run the existing production smoke and confirm the sitemap has10released URLs; update the confirmed count in the existing health automation using actual release evidence.",
-    "Observe actual GSC query/page impressions and clicks after publication; user-reported broad-keyword volume is not this guide's verified opportunity. No new automation or indexing submission was performed here.",
-    "Keep prior unrelated working-tree changes separate when reviewing or deploying; the targeted commit does not include them."
+    "Complete one successful image-generation and one focused revision using an eligible Antigravity account/environment; retain current failure disclosure until then.",
+    "Verify the original generated file, dimensions, alpha and saved project path; no successful output exists from the current attempt.",
+    "Reconcile confirmed production migration/clothes changes missing from GitHub main using the release baseline review; no unrelated operations changes need be included.",
+    "Deploy only after authorization; then run existing smoke and confirm 10 published canonical sitemap URLs. No new automation or indexing submission."
   ],
   "external_actions": {
     "production_deployed": false,
-    "git_committed_or_pushed": false,
+    "git_committed_or_pushed": true,
     "model_calls": 0,
     "payments": 0,
     "gsc_submissions": 0,
-    "new_scheduled_tasks": 0
-  }
+    "new_scheduled_tasks": 0,
+    "prior_commit_pushed": "6a2f221d4e511326828e91308325d4dc51ed5aac",
+    "latest_revision_git_status": "Included in the tutorial evidence commit; see git history for commit and push status."
+  },
+  "latest_real_test_report": "docs/ANTIGRAVITY_REAL_TEST_2026-12-11.json",
+  "release_baseline_review": "docs/TUTORIAL_RELEASE_BASELINE_REVIEW_2026-12-11.json"
 }

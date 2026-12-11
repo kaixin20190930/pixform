@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "status": "blocked_before_image_generation_not_deployed",
+  "scope": "One original reference icon, one generation request, then one refinement only if generation succeeds",
+  "app": {
+    "platform": "macOS",
+    "version_before": "2.0.1",
+    "version_tested": "2.39.0",
+    "update": "Applied already downloaded official app update",
+    "authentication": "User completed Google login; existing session reused",
+    "project": "Pixform guide test",
+    "environment": "This Computer",
+    "conversation_model": "Gemini 4 Hydrogen High",
+    "image_model": null
+  },
+  "attempt": {
+    "submitted_agent_requests": 1,
+    "successful_images": 0,
+    "refinements_attempted": 0,
+    "retries_after_eligibility_error": 0,
+    "error": "Your current account is not eligible for Gemini Code Assist for individuals because it is not currently available in your location.",
+    "error_id": "8a03a248-83b9-482e-a34a-728df77a2fc8-1-1008",
+    "stage": "Agent terminated before image tool execution",
+    "reference_ingestion_verified": false,
+    "workspace_output": null,
+    "alpha_validation": null,
+    "download_validation": null,
+    "successful_workflow_verified": false
+  },
+  "reference": {
+    "path": "docs/validation-assets/antigravity-guide-2026-12-11/reference.png",
+    "provenance": "Original geometric SVG icon authored locally for this isolated test, rasterized to PNG; no third-party photo or logo",
+    "sha256": "f7dff5a29d02105c059ea3ce2792d4b2732a521a03b215968df83e442f43fcf8"
+  },
+  "screenshots": [
+    {
+      "path": "docs/validation-assets/antigravity-guide-2026-12-11/01-generation-prompt.png",
+      "sha256": "6a6ca9619347b42db3311f7fce2b87bbcbf0d4725d2dbfc16c728d2dec72bf65",
+      "published_in_tutorial": true
+    },
+    {
+      "path": "docs/validation-assets/antigravity-guide-2026-12-11/02-region-eligibility-error.png",
+      "sha256": "47d75302d39d993405ed3da958f4d7238a43a9b7d276a3afcbae70ec352bf0d7",
+      "published_in_tutorial": true
+    },
+    {
+      "path": "docs/validation-assets/antigravity-guide-2026-12-11/model-availability.png",
+      "sha256": "65afd174bd86257f18866f2ac51b5b8ffd6e11504a0910f875a00a3b4b4890d8",
+      "published_in_tutorial": false
+    }
+  ],
+  "editorial_changes": [
+    "Disclosed the actual account eligibility failure and tested app version",
+    "Added original prompt and error screenshots with captions and alt text",
+    "Distinguished conversation model from unverified image backend",
+    "Retained documentation-based workflow and untested prompt disclosures; six FAQs use one shared render/schema array"
+  ],
+  "initial_tooling_limitations": [
+    "Native keyboard/path selection behaved inconsistently; isolated project was ultimately selected",
+    "Separate browser fallback timed out; no generation was performed through it"
+  ],
+  "before_release": [
+    "Use an eligible Antigravity account/environment and complete one generated image plus one focused revision",
+    "Verify original output file, dimensions, alpha channel and project save path; capture genuine result screenshots",
+    "Reconcile confirmed production changes missing from GitHub main before deployment"
+  ],
+  "production_deployed": false,
+  "stripe_transactions": 0,
+  "paid_upgrade_purchased": false,
+  "provider_invoice_checked": false,
+  "network_or_region_settings_changed": false,
+  "validation": {
+    "date": "2026-12-11",
+    "next": "16.4.5",
+    "cloudflare_build": "passed",
+    "http": 200,
+    "canonical": "https://pixform.ai/nano-banana-3-antigravity",
+    "robots": "index, follow",
+    "faq_count": 6,
+    "faq_questions_and_answers_exact": true,
+    "evidence_assets": [
+      {
+        "path": "/guides/antigravity/01-generation-prompt.png",
+        "status": 200,
+        "bytes": 279218,
+        "sha256": "6a6ca9619347b42db3311f7fce2b87bbcbf0d4725d2dbfc16c728d2dec72bf65"
+      },
+      {
+        "path": "/guides/antigravity/02-region-eligibility-error.png",
+        "status": 200,
+        "bytes": 391872,
+        "sha256": "47d75302d39d993405ed3da958f4d7238a43a9b7d276a3afcbae70ec352bf0d7"
+      }
+    ],
+    "test_failure_disclosure": true,
+    "about_inbound": true,
+    "sitemap_contains_guide": true,
+    "production_deployed": false
+  }
+}

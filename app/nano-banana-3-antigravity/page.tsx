@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
 
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  ["Is Nano Banana 3 available in Google Antigravity?", "Google announced on December 8, 2026 that Nano Banana 3 was rolling out in Google Antigravity. Availability may vary during a rollout, so check your account and the official announcement."],
+  ["Is Nano Banana 3 available in Google Antigravity?", "Google announced on December 8, 2026 that Nano Banana 3 was rolling out in Google Antigravity. Availability may vary by account and region. Our December 11 desktop test was blocked by a Gemini Code Assist location eligibility error before image generation, so we could not verify the image model or output."],
   ["Do I need to install a separate image model?", "Google says the model is used through Antigravity’s built-in image-generation subagent and that users included in the rollout do not need extra setup. The exact interface may change."],
   ["Can I use my own images as references?", "Google says you can reference an existing image in your workspace. A reference can help guide the visual style, but review the result for differences."],
   ["Can Nano Banana 3 create transparent-background assets?", "Google’s announcement describes generating assets on transparent backgrounds. Verify the actual output in your current workflow before using it in production."],
@@ -73,11 +74,11 @@ export default function AntigravityGuide() {
       <header className={styles.intro}>
         <div className="section-label">INDEPENDENT GUIDE</div>
         <h1>{heading}</h1>
-        <p className={styles.byline}>By Pixform · Official source checked <time dateTime="2026-12-11">December 11, 2026</time></p>
+        <p className={styles.byline}>By Pixform · Source and account availability checked <time dateTime="2026-12-11">December 11, 2026</time></p>
         <p>Google Antigravity announced Nano Banana 3 for its built-in image-generation workflow on December 8, 2026. You can describe a visual you need—or reference an image already in your workspace—and ask your Antigravity agent to create an asset for your project.</p>
         <p>This guide explains the workflow, shares prompt examples, and covers what to check before using a generated asset. Availability is rolling out, so the model and interface may differ between accounts.</p>
         <aside className={styles.note} aria-label="About this guide">
-          <strong>Based on Google’s documentation.</strong> The workflow below follows the <a href={source}>official announcement</a>. We have not performed an Antigravity interface walkthrough or tested these prompts in Antigravity. This is an independent guide, and Pixform does not provide access to Nano Banana 3.
+          <strong>Documented workflow; generation test blocked.</strong> The workflow below follows the <a href={source}>official announcement</a>. We signed in and submitted one image request in Antigravity 2.39.0 on December 11, but an account location eligibility error stopped the agent before generation. No image, refinement, transparency, or saved output was verified. See the <a href="#availability">actual screenshots and test limits</a>. This is an independent guide, and Pixform does not provide access to Nano Banana 3.
         </aside>
       </header>
 
@@ -102,9 +103,9 @@ export default function AntigravityGuide() {
 
       <section id="workflow">
         <h2>How to use Nano Banana 3 in Antigravity</h2>
-        <p>The exact controls can change during the rollout. These steps describe the documented workflow, rather than a verified sequence of menu clicks. Use the options available in your current interface.</p>
+        <p>The successful generation workflow below is based on documentation. Our desktop check verified project selection and prompt submission, but stopped at an account eligibility error. The remaining generation and refinement steps are not a completed walkthrough. Controls can change during the rollout.</p>
         <h3>1. Open the project you are working on</h3>
-        <p>Open the workspace or project where you want to use the asset. Google says the rollout includes users with personal Google Accounts and requires no extra setup. Check that the feature is available to your account before relying on it for a deadline.</p>
+        <p>Open the workspace or project where you want to use the asset. In our desktop check, we selected a separate test project, with “This Computer” as the environment. Check account eligibility before relying on image generation for a deadline: signing in and seeing a model selector did not establish access in our test.</p>
         <h3>2. Describe the visual you need</h3>
         <p>Tell the Antigravity agent what to create and where you plan to use it. Include the subject, style, composition, colors, background, and any text that must appear. Describe the part of the interface the asset needs to fit.</p>
         <p>Instead of asking for “an app icon,” describe the product, visual idea, palette, shape, and whether the background should be transparent.</p>
@@ -143,6 +144,18 @@ export default function AntigravityGuide() {
       <section id="availability">
         <h2>Availability and limitations</h2>
         <p>The <a href={source}>December 8 announcement</a> describes a rollout to personal Google Accounts with no extra setup required. A rollout does not establish that every account has the same feature or interface immediately. Check your workspace and Google’s current information.</p>
+        <h3>Our December 11 account check</h3>
+        <p>We used the Antigravity desktop app on macOS, updated from version 2.0.1 to 2.39.0, and selected a separate “Pixform guide test” project. We prepared an original geometric reference icon and submitted one request for a transparent PNG through the built-in image-generation subagent. The conversation model selector showed Gemini 4 Hydrogen High; that is not evidence of which image model would have run.</p>
+        <figure className={styles.evidence}>
+          <a href="/guides/antigravity/01-generation-prompt.png"><Image src="/guides/antigravity/01-generation-prompt.png" alt="Antigravity desktop composer with the Pixform guide test project and one transparent-icon generation request ready to send" width={2800} height={1800} unoptimized /></a>
+          <figcaption>Actual test setup and prompt before submission. Open the screenshot to read it at full size. The reference was prepared in the workspace; the agent did not reach a successful reference-image or generation step.</figcaption>
+        </figure>
+        <p>The agent returned a Gemini Code Assist for individuals eligibility error saying it was “not currently available in your location.” It terminated before producing an image. We stopped without retrying, changing the network location, upgrading a plan, or substituting another provider.</p>
+        <figure className={styles.evidence}>
+          <a href="/guides/antigravity/02-region-eligibility-error.png"><Image src="/guides/antigravity/02-region-eligibility-error.png" alt="Antigravity displays an agent termination error because Gemini Code Assist for individuals is unavailable in the current account location" width={2800} height={1800} unoptimized /></a>
+          <figcaption>Actual response to the submitted request. This is a failed access check, not a generated image or a Nano Banana 3 quality result.</figcaption>
+        </figure>
+        <p>We therefore cannot confirm reference ingestion, the image model used, PNG transparency, a refinement turn, or an asset saved to the project. The three prompt examples remain unverified suggestions. If you see the same error, check Google’s current eligibility information or contact support before spending time adjusting the image prompt. One account failure does not establish availability for every account or region.</p>
         <p>This guide does not promise unlimited generation, a particular output size or file format in every workflow, or identical results across accounts. Confirm those details before planning a production process. It also makes no claim about commercial rights to a particular output: check the terms and the rights to your references.</p>
       </section>
 

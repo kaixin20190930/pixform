@@ -62,6 +62,9 @@
 .faq summary { cursor: pointer; padding: 20px 0; font-weight: 600; line-height: 1.5; }
 .faq details p { padding-bottom: 12px; font-size: 15px; }
 .source { border-top: 1px solid var(--line); padding-top: 28px; font-size: 14px; }
+.evidence { margin: 24px 0; }
+.evidence img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+.evidence figcaption { margin-top: 10px; font-size: 13px; line-height: 1.6; color: #666d5e; }
 
 @media (max-width: 600px) {
   .guide { padding: 28px 20px 48px; font-size: 15px; }
