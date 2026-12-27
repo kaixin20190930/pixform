@@ -1,0 +1,617 @@
+{
+  "date": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "status": "local_release_candidate_prepared_not_deployed",
+  "base_head": "7f3ab8bea2e8da0c242657542ffeef66e4fd6b8b",
+  "scope": [
+    "Reconcile previously deployed clothes tool, integration, 10-credit pricing and face URL 301 into Git",
+    "Support live/test full/restricted account-scoped Stripe keys without changing signature verification or fulfillment",
+    "Retain Next.js 16.4.5 patch and gate unaccepted Antigravity tutorial off for security release"
+  ],
+  "production_evidence": {
+    "checkedAt": "2026-12-27T10:18:05.340Z",
+    "readOnly": true,
+    "checks": [
+      {
+        "path": "/sitemap.xml",
+        "status": 200,
+        "location": null,
+        "contentType": "application/xml",
+        "xRobots": null,
+        "urls": [
+          "https://pixform.ai/",
+          "https://pixform.ai/multiple-face-swap",
+          "https://pixform.ai/pricing",
+          "https://pixform.ai/about",
+          "https://pixform.ai/privacy",
+          "https://pixform.ai/terms",
+          "https://pixform.ai/photo-to-coloring-page",
+          "https://pixform.ai/text-remover",
+          "https://pixform.ai/ai-clothes-swap"
+        ]
+      },
+      {
+        "path": "/face-swap",
+        "status": 301,
+        "location": "https://pixform.ai/multiple-face-swap",
+        "contentType": null,
+        "xRobots": null
+      },
+      {
+        "path": "/face-swap/",
+        "status": 301,
+        "location": "https://pixform.ai/multiple-face-swap",
+        "contentType": null,
+        "xRobots": null
+      },
+      {
+        "path": "/ai-clothes-swap",
+        "status": 200,
+        "location": null,
+        "contentType": "text/html; charset=utf-8",
+        "xRobots": null,
+        "canonical": "https://pixform.ai/ai-clothes-swap",
+        "title": "AI Clothes Swap — Change Your Outfit in a Photo | Pixform"
+      },
+      {
+        "path": "/nano-banana-3-antigravity",
+        "status": 404,
+        "location": null,
+        "contentType": "text/html; charset=utf-8",
+        "xRobots": null
+      },
+      {
+        "path": "/face-swap/opengraph-image",
+        "status": 200,
+        "location": null,
+        "contentType": "image/png",
+        "xRobots": "noindex, nofollow"
+      }
+    ]
+  },
+  "prior_production_acceptance": [
+    "docs/CLOTHES_SWAP_PRODUCTION_ACCEPTANCE_2026-11-20.json",
+    "docs/COLORING_PRODUCTION_ACCEPTANCE_2026-11-14.json",
+    "docs/TEXT_REMOVER_PRODUCTION_ACCEPTANCE_2026-11-15.json"
+  ],
+  "baseline_comparison": {
+    "reference": "docs/TUTORIAL_RELEASE_BASELINE_REVIEW_2026-12-11.json",
+    "comparison_performed_before_new_p0_edits": false,
+    "reviewed_candidate_file_differences_after_new_p0_edits": [
+      "app/sitemap.ts"
+    ],
+    "note": "All other hashed candidate files match the earlier reviewed production reconciliation snapshot. Live behavior and prior acceptance support alignment; not a byte-for-byte export of remote Worker code/secrets."
+  },
+  "changes": {
+    "stripe": "sk_live/rk_live accepted as live, sk_test/rk_test as test; invalid key config503, opposite mode400 before DB, raw-body signature verification retained",
+    "tutorial": "ANTIGRAVITY_GUIDE_PUBLISHED=false gates page via notFound and excludes About entry/sitemap; no tutorial release",
+    "production_flags": "Existing CLOTHES_ENABLED and other published tool flags preserved; no new model, price, migration, credentials or runtime resources",
+    "dependencies": "manifest/lock/installed Next16.4.5; no blanket dependency update"
+  },
+  "validation": {
+    "focused_tests": {
+      "command": "node --experimental-strip-types --test tests/billing.test.ts tests/seo.test.ts tests/clothes.test.ts",
+      "passed": 12,
+      "failed": 0,
+      "providers": "mocked; zero paid calls"
+    },
+    "typecheck": "passed",
+    "cloudflare_build": "passed, Next16.4.5 / OpenNext1.20.12",
+    "source_audit": "passed; 79 content files",
+    "diff_check": "passed",
+    "webhook_route": {
+      "scope": "Actual bundled route, Stripe SDK signatures, fixture DB/handler; no external API, payments or production writes",
+      "results": [
+        {
+          "case": "sk live accepted and duplicate skipped",
+          "passed": true
+        },
+        {
+          "case": "sk live rejects opposite mode before DB",
+          "passed": true
+        },
+        {
+          "case": "sk test accepted and duplicate skipped",
+          "passed": true
+        },
+        {
+          "case": "sk test rejects opposite mode before DB",
+          "passed": true
+        },
+        {
+          "case": "rk live accepted and duplicate skipped",
+          "passed": true
+        },
+        {
+          "case": "rk live rejects opposite mode before DB",
+          "passed": true
+        },
+        {
+          "case": "rk test accepted and duplicate skipped",
+          "passed": true
+        },
+        {
+          "case": "rk test rejects opposite mode before DB",
+          "passed": true
+        },
+        {
+          "case": "missing signature rejected",
+          "passed": true
+        },
+        {
+          "case": "invalid signature rejected",
+          "passed": true
+        },
+        {
+          "case": "invalid API key configuration rejected",
+          "passed": true
+        },
+        {
+          "case": "invalid API key configuration rejected",
+          "passed": true
+        },
+        {
+          "case": "processing failure returns 500 and permits retry",
+          "passed": true
+        }
+      ]
+    },
+    "local_workerd": {
+      "scope": "Isolated local workerd with fixture model keys and local D1/R2; GET requests only",
+      "checks": [
+        {
+          "path": "/sitemap.xml",
+          "status": 200,
+          "location": null,
+          "contentType": "application/xml",
+          "xRobots": "noindex, nofollow",
+          "urls": [
+            "https://pixform.ai/",
+            "https://pixform.ai/multiple-face-swap",
+            "https://pixform.ai/pricing",
+            "https://pixform.ai/about",
+            "https://pixform.ai/privacy",
+            "https://pixform.ai/terms",
+            "https://pixform.ai/photo-to-coloring-page",
+            "https://pixform.ai/text-remover",
+            "https://pixform.ai/ai-clothes-swap"
+          ]
+        },
+        {
+          "path": "/",
+          "status": 200,
+          "location": null,
+          "contentType": "text/html; charset=utf-8",
+          "xRobots": "noindex, nofollow",
+          "canonical": "https://pixform.ai"
+        },
+        {
+          "path": "/multiple-face-swap",
+          "status": 200,
+          "location": null,
+          "contentType": "text/html; charset=utf-8",
+          "xRobots": "noindex, nofollow",
+          "canonical": "https://pixform.ai/multiple-face-swap"
+        },
+        {
+          "path": "/photo-to-coloring-page",
+          "status": 200,
+          "location": null,
+          "contentType": "text/html; charset=utf-8",
+          "xRobots": "noindex, nofollow",
+          "canonical": "https://pixform.ai/photo-to-coloring-page"
+        },
+        {
+          "path": "/text-remover",
+          "status": 200,
+          "location": null,
+          "contentType": "text/html; charset=utf-8",
+          "xRobots": "noindex, nofollow",
+          "canonical": "https://pixform.ai/text-remover"
+        },
+        {
+          "path": "/ai-clothes-swap",
+          "status": 200,
+          "location": null,
+          "contentType": "text/html; charset=utf-8",
+          "xRobots": "noindex, nofollow",
+          "canonical": "https://pixform.ai/ai-clothes-swap"
+        },
+        {
+          "path": "/about",
+          "status": 200,
+          "location": null,
+          "contentType": "text/html; charset=utf-8",
+          "xRobots": "noindex, nofollow",
+          "canonical": "https://pixform.ai/about"
+        },
+        {
+          "path": "/nano-banana-3-antigravity",
+          "status": 404,
+          "location": null,
+          "contentType": "text/html; charset=utf-8",
+          "xRobots": "noindex, nofollow"
+        },
+        {
+          "path": "/face-swap",
+          "status": 301,
+          "location": "http://127.0.0.1:18917/multiple-face-swap",
+          "contentType": null,
+          "xRobots": null
+        },
+        {
+          "path": "/face-swap/opengraph-image",
+          "status": 200,
+          "location": null,
+          "contentType": "image/png",
+          "xRobots": "noindex, nofollow"
+        }
+      ]
+    },
+    "local_test_service": "stopped after checks"
+  },
+  "dependency_audit": {
+    "registry": "https://registry.npmjs.org",
+    "command": "npm audit --omit=dev --json --registry=https://registry.npmjs.org --cache=.cache/npm",
+    "next_findings": null,
+    "totals": {
+      "info": 0,
+      "low": 0,
+      "moderate": 9,
+      "high": 5,
+      "critical": 1,
+      "total": 15
+    },
+    "remaining": [
+      {
+        "package": "@node-minify/core",
+        "severity": "moderate",
+        "advisories": []
+      },
+      {
+        "package": "@node-minify/terser",
+        "severity": "moderate",
+        "advisories": []
+      },
+      {
+        "package": "@opennextjs/aws",
+        "severity": "moderate",
+        "advisories": []
+      },
+      {
+        "package": "@opennextjs/cloudflare",
+        "severity": "moderate",
+        "advisories": []
+      },
+      {
+        "package": "better-auth",
+        "severity": "high",
+        "advisories": [
+          {
+            "title": "better-auth: Phone numbers can be claimed before they are verified",
+            "url": "https://github.com/advisories/GHSA-q747-mqgr-4gh7",
+            "range": ">=0.4.12-beta.7 <1.7.16"
+          }
+        ]
+      },
+      {
+        "package": "body-parser",
+        "severity": "high",
+        "advisories": [
+          {
+            "title": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+            "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828",
+            "range": ">=2.0.0 <2.4.0"
+          }
+        ]
+      },
+      {
+        "package": "cross-spawn",
+        "severity": "critical",
+        "advisories": [
+          {
+            "title": "cross-spawn: Command injection on Windows when spawning batch files",
+            "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+            "range": ">=7.0.0 <7.1.0"
+          },
+          {
+            "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+            "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+            "range": ">=7.0.4 <7.1.0"
+          },
+          {
+            "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+            "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+            "range": ">=7.0.0 <7.1.1"
+          }
+        ]
+      },
+      {
+        "package": "glob",
+        "severity": "moderate",
+        "advisories": [
+          {
+            "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+            "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+            "range": ">=9.0.0 <13.0.7"
+          },
+          {
+            "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+            "url": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+            "range": ">=13.0.5 <=14.0.5"
+          }
+        ]
+      },
+      {
+        "package": "miniflare",
+        "severity": "high",
+        "advisories": []
+      },
+      {
+        "package": "minimatch",
+        "severity": "moderate",
+        "advisories": [
+          {
+            "title": "minimatch has potential denial of service via globparts amplification",
+            "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+            "range": ">=7.0.0 <11.0.1"
+          },
+          {
+            "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+            "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+            "range": ">=7.4.0 <=11.0.7"
+          }
+        ]
+      },
+      {
+        "package": "semver",
+        "severity": "moderate",
+        "advisories": [
+          {
+            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+            "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+            "range": ">=7.0.0 <7.8.6"
+          }
+        ]
+      },
+      {
+        "package": "terser",
+        "severity": "moderate",
+        "advisories": [
+          {
+            "title": "Terser: Input sourcemap sourcesContent leaks, revealing input source code",
+            "url": "https://github.com/advisories/GHSA-6jpm-p5cq-9q44",
+            "range": ">=5.0.0 <5.51.3"
+          }
+        ]
+      },
+      {
+        "package": "undici",
+        "severity": "high",
+        "advisories": [
+          {
+            "title": "undici vulnerable to Denial of Service via unbounded memory in the EventSource parser",
+            "url": "https://github.com/advisories/GHSA-4qv8-2p9j-2685",
+            "range": ">=7.0.0 <7.30.1"
+          },
+          {
+            "title": "undici vulnerable to Subresource Integrity bypass via non-lowercase algorithm tokens",
+            "url": "https://github.com/advisories/GHSA-f72v-6w45-q472",
+            "range": ">=7.15.0 <7.30.1"
+          },
+          {
+            "title": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings",
+            "url": "https://github.com/advisories/GHSA-xjj6-f33q-929c",
+            "range": ">=7.18.0 <7.30.1"
+          },
+          {
+            "title": "undici vulnerable to cache poisoning and cross-user disclosure via cross-origin redirects",
+            "url": "https://github.com/advisories/GHSA-4w7w-5xrc-9h26",
+            "range": ">=7.0.0 <7.30.1"
+          },
+          {
+            "title": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent",
+            "url": "https://github.com/advisories/GHSA-2m5v-pch6-74hx",
+            "range": ">=7.0.0 <7.30.1"
+          },
+          {
+            "title": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation",
+            "url": "https://github.com/advisories/GHSA-qrxm-fqhp-jwvm",
+            "range": ">=7.0.0 <7.30.1"
+          },
+          {
+            "title": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering",
+            "url": "https://github.com/advisories/GHSA-9fm3-97px-rjf6",
+            "range": ">=7.0.0 <7.30.1"
+          },
+          {
+            "title": "undici vulnerable to Denial of Service via unhandled exception in the decompress interceptor",
+            "url": "https://github.com/advisories/GHSA-55wc-3pg8-jfw6",
+            "range": ">=7.15.0 <7.30.1"
+          }
+        ]
+      },
+      {
+        "package": "wrangler",
+        "severity": "moderate",
+        "advisories": []
+      },
+      {
+        "package": "ws",
+        "severity": "high",
+        "advisories": [
+          {
+            "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+            "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+            "range": ">=8.0.0 <8.23.0"
+          }
+        ]
+      }
+    ],
+    "scope_notes": [
+      "No Next.js advisory returned for locked16.4.5 as of this audit; not a claim that all dependencies are vulnerability-free.",
+      "better-auth high advisory concerns phone-number verification; createAuth configures Google only, with no phone plugin.",
+      "cross-spawn critical advisory targets Windows batch spawning; target production runtime is Cloudflare workerd, not Windows.",
+      "Other adapter/CLI/minifier/transitive findings remain documented for separate triage; no npm audit fix or broad upgrade performed."
+    ]
+  },
+  "manifest": [
+    {
+      "path": "app/api/account/credits/route.ts",
+      "sha256": "c614a8d246013ef963febaf124bb3a1b4c4af79b7131d387da142e7c3ced6a89"
+    },
+    {
+      "path": "app/api/ai-clothes-swap/route.ts",
+      "sha256": "3638957c8016799ed8e7756ca84d54ca2963857e2b914edb0058aa8495723f01"
+    },
+    {
+      "path": "app/api/stripe/webhook/route.ts",
+      "sha256": "8c1137472a6710df1f2ff26a378814d53653b3af61eb722a3b370a5966c9e4f8"
+    },
+    {
+      "path": "app/ai-clothes-swap/page.tsx",
+      "sha256": "188eae0c37e493322e67762507ec59d4def6b07c25660b92ae46bc3bdcf3643b"
+    },
+    {
+      "path": "app/layout.tsx",
+      "sha256": "3dfd85772a08b21375c44b791956da627e15658a58e21fb9a44208a7e0b3c188"
+    },
+    {
+      "path": "app/multiple-face-swap/page.tsx",
+      "sha256": "db98a9d8ecf6afa9ec233b8f283cd2b3f59fb8c25f36e3b7a28e074b7d20a8d2"
+    },
+    {
+      "path": "app/page.tsx",
+      "sha256": "b3e09a74a60aab6c6fac0a8a68d142c41c52a4ee005fa83a3f7116b99109c7f8"
+    },
+    {
+      "path": "app/photo-to-coloring-page/page.tsx",
+      "sha256": "9c319250f492949188613c1bfc66eb2090a4b1fb217a2de5d5a3ef8415766366"
+    },
+    {
+      "path": "app/pricing/page.tsx",
+      "sha256": "3c65affbd8d37fb504538f4cdb397e8bc93f3415b3cc7af0b81f9237fd3c3b3f"
+    },
+    {
+      "path": "app/privacy/page.tsx",
+      "sha256": "b161f0b823b3f5fcabe7df2ce54af1f20661cab23fdbbc0ce2b7de24c1c8f947"
+    },
+    {
+      "path": "app/sitemap.ts",
+      "sha256": "4449fe6da8be3f5873aa51eda57d71999da844a262f1985b10c3404071588329"
+    },
+    {
+      "path": "app/text-remover/page.tsx",
+      "sha256": "2b73fc3d97fcf96cdf9285c345310bd11850bca79ae4bb9f0a87a8f90feb025d"
+    },
+    {
+      "path": "app/about/page.tsx",
+      "sha256": "cbd991451aa720b70ab9d9abeaa4a7a6c02a082be8c525c121baada39bcde7fd"
+    },
+    {
+      "path": "app/nano-banana-3-antigravity/page.tsx",
+      "sha256": "d7b03bd580cf62b5ddf887e3bd9bca53d2e60da7ed58a9a64eb694fc3ff633ce"
+    },
+    {
+      "path": "components/ClothesStudio.tsx",
+      "sha256": "2e735c67497507aeaacd5d4ebc1104c9777435adb8b5e3e7a57d7e474cef8039"
+    },
+    {
+      "path": "lib/billing/catalog.ts",
+      "sha256": "c7157075a7dd05a8d193b974dd800be9dfbd71ee27f02af6717e583fe34efe49"
+    },
+    {
+      "path": "lib/billing/stripe-mode.ts",
+      "sha256": "4f74444c3c9f55d99eeb87dd9e340ffee54bf62a338a93450261429bf8f4a337"
+    },
+    {
+      "path": "lib/canonical-url.ts",
+      "sha256": "66fc9977e04e573747dedbb4689ab89ed02e3c81f17dccfd686f0ff7af75483e"
+    },
+    {
+      "path": "lib/cloudflare.ts",
+      "sha256": "f28a6c111150d58d4d42a4205d9bcd574754a309a2aca8c620ffd3d738e005e8"
+    },
+    {
+      "path": "lib/jobs.ts",
+      "sha256": "eb4e9cece4399d9143335e34088aeca5e7ee01475ef1f19f1c05f80a23f2ed1d"
+    },
+    {
+      "path": "lib/multiple-face-content.ts",
+      "sha256": "e893e210a93941a5f87c3fec47f025c597ebcef53f3ebeac1dabf11a6275d5e4"
+    },
+    {
+      "path": "lib/clothes-config.ts",
+      "sha256": "d146e2954173e958bc00735dcfde8bf4ea5cb30b7f78a68b6fe7eb7cf64d6665"
+    },
+    {
+      "path": "lib/clothes-content.ts",
+      "sha256": "e8ea3734a298ed592f7d1c049229e6d3ab726cf37f0458a015a050d525a12eca"
+    },
+    {
+      "path": "lib/clothes-image.ts",
+      "sha256": "2dd8d5474bce0ea3d7aa17684078c7bb3610c2da017618521da022a2ddb78919"
+    },
+    {
+      "path": "lib/clothes-jobs.ts",
+      "sha256": "f10395cec3cafb740a52b8b823da024aac44002bbb0107f76ed36d1ec1b4a6d4"
+    },
+    {
+      "path": "lib/release.ts",
+      "sha256": "c815f374a022194f0f1ef36fac5784f4d4b5866b5ade4233e1bffe6d67280b71"
+    },
+    {
+      "path": "next.config.ts",
+      "sha256": "532b8f32ceb63b1c4a07d1a87024ce8cf0ac71f419d351286bc245996e47f5f8"
+    },
+    {
+      "path": "worker.ts",
+      "sha256": "2c28e2a6ade50937e54acd97e8bc0b4495bed94d7fef46f20a893a2ba27a1812"
+    },
+    {
+      "path": "wrangler.jsonc",
+      "sha256": "37d72f5c00025cd92467676ad994ca546b81a25fedced5a8ef63c954c6b67822"
+    },
+    {
+      "path": "scripts/seo-production-smoke.mjs",
+      "sha256": "5405bddff7a15baefaa22228c8191ee688603c34db883317ffb41aaf806633cf"
+    },
+    {
+      "path": "tests/seo.test.ts",
+      "sha256": "3b6f01678ec4dd0b011c66cfb70c603311221983dee5c67cf8135b99fa4053e4"
+    },
+    {
+      "path": "tests/billing.test.ts",
+      "sha256": "680400fc80217e5ab123da43459d419a1617744228ff164afef916ca24cae7bf"
+    },
+    {
+      "path": "tests/clothes.test.ts",
+      "sha256": "1b80a7de9f702f865bbeacb5aede790dda2bf83cb4e045a5f1a6f4940aa4ce70"
+    },
+    {
+      "path": "preview/clothes/remote.wrangler.jsonc",
+      "sha256": "f7952bd7f5f97b69a9e9b01c57cc2044055b44de695d1b594b9e081091633c02"
+    },
+    {
+      "path": "package.json",
+      "sha256": "71ec7f59e36f86b3b51674a0a5b69d0ba64e902fb883fee458a1ef84a134b329"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "2cc9109d3cd8aed832297e9cc3d18d93dd79dbc6cfb3337f307a46d804c87e16"
+    }
+  ],
+  "excluded": [
+    "operations configuration/queues and related scripts",
+    "Historical model comparison reports/images unrelated to release reproduction",
+    "Private credentials, ignored caches/local validation fixtures",
+    "Production deployment, GitHub push, key rotation/revocation, real payments, external model requests"
+  ],
+  "remaining_before_production": [
+    "User authorization for deployment",
+    "Review release commit and current advisories; inspect runtime relevance of remaining dependency findings",
+    "Confirm actual Pixform Stripe key permissions and current delivery state; no credentials changed by this task",
+    "Commercial face model license remains pending outside this code-preparation scope"
+  ],
+  "rollback": "Record current live Worker version before a later authorized release; use that version for rollback, never deploy old clean main that lacks clothes/301."
+}

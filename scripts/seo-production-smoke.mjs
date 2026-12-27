@@ -1,11 +1,12 @@
 const base = (process.env.SEO_BASE_URL || "https://pixform.ai").replace(/\/$/, "");
 const canonicalOrigin = (process.env.SEO_CANONICAL_ORIGIN || base).replace(/\/$/, "");
-const canonicalPaths = ["/", "/face-swap", "/multiple-face-swap", "/pricing", "/about", "/privacy", "/terms"];
+const canonicalPaths = ["/", "/multiple-face-swap", "/pricing", "/about", "/privacy", "/terms"];
 // Auto-discover a released coloring page from the same public sitemap; no extra scheduled task.
 const initialSitemap = await fetch(`${base}/sitemap.xml`).then(r => r.text());
 const coloringPublished = initialSitemap.includes(`${canonicalOrigin}/photo-to-coloring-page</loc>`);
 if (coloringPublished) canonicalPaths.push("/photo-to-coloring-page");
 if(initialSitemap.includes(`${canonicalOrigin}/text-remover</loc>`))canonicalPaths.push("/text-remover");
+if(initialSitemap.includes(`${canonicalOrigin}/ai-clothes-swap</loc>`))canonicalPaths.push("/ai-clothes-swap");
 const antigravityGuidePublished = initialSitemap.includes(`${canonicalOrigin}/nano-banana-3-antigravity</loc>`);
 if (antigravityGuidePublished) canonicalPaths.push("/nano-banana-3-antigravity");
 const retiredClaims = /without signup|without an account|no signup|no account|per IP|per hour|attempts per|attempts\s*\/\s*hour/i;
@@ -47,6 +48,12 @@ function jsonLd(html) {
     });
 }
 
+for (const path of ["/face-swap", "/face-swap/"]) {
+  const response = await fetch(`${base}${path}`, { redirect: "manual" });
+  assert(response.status === 301, `${path} returned ${response.status}; expected 301`);
+  assert(new URL(response.headers.get("location"), base).href === `${base}/multiple-face-swap`, `${path} has the wrong redirect destination`);
+}
+
 const pages = new Map();
 for (const path of canonicalPaths) {
   const response = await fetch(`${base}${path}`);
@@ -60,15 +67,19 @@ for (const path of canonicalPaths) {
   pages.set(path, html);
 }
 
-for (const path of ["/", "/face-swap", "/multiple-face-swap", "/about"]) {
+for (const path of ["/", "/multiple-face-swap", "/about"]) {
   const main = mainHtml(pages.get(path));
   assert(/href="\/pricing"/.test(main), `${path} is missing a contextual link to /pricing`);
   assert(!retiredClaims.test(textContent(main)), `${path} still exposes a retired free-access claim`);
 }
 assert(!/href="[^"#]*\?style=/.test(mainHtml(pages.get("/"))), "homepage still exposes crawlable style query links");
 
-const expectedFaqCounts = new Map([["/", 8], ["/face-swap", 9], ["/pricing", 8], ["/multiple-face-swap", 9]]);
+assert(!/href="\/face-swap(?:[?#/][^\"]*)?"/.test(pages.get("/")), "homepage still links to the retired face-swap page");
+assert(pages.get("/multiple-face-swap").includes("<title>Multiple Face Swap — Swap Several Faces in One Photo</title>"), "multiple face swap has the wrong title");
+
+const expectedFaqCounts = new Map([["/", 8], ["/pricing", 8], ["/multiple-face-swap", 10]]);
 if (coloringPublished) expectedFaqCounts.set("/photo-to-coloring-page", 8);
+if (canonicalPaths.includes("/ai-clothes-swap")) expectedFaqCounts.set("/ai-clothes-swap", 8);
 if (antigravityGuidePublished) expectedFaqCounts.set("/nano-banana-3-antigravity", 6);
 for (const path of expectedFaqCounts.keys()) {
   const main = mainHtml(pages.get(path));
@@ -102,7 +113,7 @@ if (antigravityGuidePublished) {
   assert(pages.get("/about").includes('href="/nano-banana-3-antigravity"'), "About page is missing the guide entry");
 }
 if (coloringPublished) {
-  for (const path of ["/", "/face-swap"]) assert(pages.get(path).includes('href="/photo-to-coloring-page"'), `${path} is missing the coloring-page link`);
+  for (const path of ["/", "/multiple-face-swap"]) assert(pages.get(path).includes('href="/photo-to-coloring-page"'), `${path} is missing the coloring-page link`);
   const main = mainHtml(pages.get("/photo-to-coloring-page"));
   assert(main.includes('href="/pricing"'), "coloring page is missing its pricing link");
   assert(!retiredClaims.test(textContent(main)), "coloring page exposes a retired free-access claim");

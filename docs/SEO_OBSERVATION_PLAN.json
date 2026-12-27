@@ -241,30 +241,46 @@
       "path": "/multiple-face-swap",
       "launch_date": "2026-11-13",
       "first_observed_crawl_at": "2026-11-16",
-      "first_observed_impression_date": null,
-      "first_observed_top50_date": null,
+      "first_observed_impression_date": "2026-11-16",
+      "first_observed_top50_date": "2026-11-16",
       "indexed": true,
       "google_canonical": "https://pixform.ai/multiple-face-swap",
       "declared_canonical": "https://pixform.ai/multiple-face-swap",
-      "last_crawl_at": "2026-11-12 23:54:09",
+      "last_crawl_at": "2026-11-29 18:49:37",
       "keyword_impressions": 0,
       "evidence": null,
       "note": "未核实留 null；URL检查显示最近抓取不代表首次抓取；排名<=50须有真实曝光",
       "gsc_observation": {
-        "source": "GSC URL Inspection browser",
-        "observed_at": "2026-11-16",
-        "crawl_time_zone": "GSC UI displayed timezone not explicitly identified; preserved verbatim",
-        "note": "first_observed_crawl_at is observation date, not first actual crawl date; do not compare intra-day UTC and local times without timezone confirmation"
+        "observed_at": "2026-12-09",
+        "source": "GSC URL Inspection",
+        "record": ".cache/seo-observations/2026-12-09.json",
+        "note": "Latest crawl is not evidence of first actual crawl. Day-only table values preserved without invented time/timezone."
       },
       "keyword_observation": {
         "query": "multiple face swap",
         "match": "exact",
-        "scope": "whole property",
-        "period_start": "2026-10-19",
-        "period_end": "2026-11-13",
-        "source": "https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Apixform.ai&num_of_months=3&query=!multiple%20face%20swap",
-        "observed_at": "2026-11-16",
-        "note": "0 is displayed GSC query-filter total; visible reporting only, not 11/27 milestone window"
+        "scope": "exact URL https://pixform.ai/multiple-face-swap",
+        "period_start": "2026-11-13",
+        "period_end": "2026-11-25",
+        "source": "https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Apixform.ai&page=!https%3A%2F%2Fpixform.ai%2Fmultiple-face-swap&start_date=20261113&end_date=20261125&query=!multiple%20face%20swap",
+        "observed_at": "2026-11-27",
+        "impressions": 0,
+        "family_impressions": 0,
+        "family_regex": "(?i)(multiple|multi|group).*face.*swap|face.*swap.*(multiple|multi|group)|swap.*multiple.*faces",
+        "note": "GSC reported zeros; query omissions/privacy apply; not inferred from missing access. UI finality not explicit."
+      },
+      "performance_observation": {
+        "record": ".cache/seo-observations/2026-11-27.json",
+        "observed_at": "2026-11-27",
+        "page_impressions": 1,
+        "clicks": 0,
+        "query_identity": null,
+        "daily_first_impression": {
+          "date": "2026-11-16",
+          "impressions": 1,
+          "average_position": 7
+        },
+        "note": "Page-wide first observed dates only, not target keyword first exposure or stable ranking."
       }
     },
     {
@@ -276,7 +292,7 @@
       "indexed": true,
       "google_canonical": "https://pixform.ai/photo-to-coloring-page",
       "declared_canonical": "https://pixform.ai/photo-to-coloring-page",
-      "last_crawl_at": "2026-11-14 01:31:48",
+      "last_crawl_at": "2026-11-30",
       "keyword_impressions": null,
       "evidence": {
         "source": "docs/COLORING_PRODUCTION_ACCEPTANCE_2026-11-14.json",
@@ -286,22 +302,22 @@
       },
       "note": "未核实留 null；URL检查显示最近抓取不代表首次抓取；排名<=50须有真实曝光",
       "gsc_observation": {
-        "source": "GSC URL Inspection browser",
-        "observed_at": "2026-11-16",
-        "crawl_time_zone": "GSC UI displayed timezone not explicitly identified; preserved verbatim",
-        "note": "first_observed_crawl_at is observation date, not first actual crawl date; do not compare intra-day UTC and local times without timezone confirmation"
+        "observed_at": "2026-12-09",
+        "source": "GSC indexed examples table",
+        "record": ".cache/seo-observations/2026-12-09.json",
+        "note": "Latest crawl is not evidence of first actual crawl. Day-only table values preserved without invented time/timezone."
       }
     },
     {
       "path": "/text-remover",
       "launch_date": "2026-11-15",
-      "first_observed_crawl_at": null,
+      "first_observed_crawl_at": "2026-12-09",
       "first_observed_impression_date": null,
       "first_observed_top50_date": null,
-      "indexed": false,
+      "indexed": true,
       "google_canonical": null,
       "declared_canonical": "https://pixform.ai/text-remover",
-      "last_crawl_at": null,
+      "last_crawl_at": "2026-11-30",
       "keyword_impressions": null,
       "evidence": {
         "source": "docs/TEXT_REMOVER_PRODUCTION_ACCEPTANCE_2026-11-15.json",
@@ -311,12 +327,39 @@
       },
       "note": "未核实留 null；URL检查显示最近抓取不代表首次抓取；排名<=50须有真实曝光",
       "gsc_observation": {
-        "observed_at": "2026-11-16",
-        "source": "GSC URL Inspection browser",
-        "exclusion": "Discovered - currently not indexed",
+        "observed_at": "2026-12-09",
+        "source": "GSC indexed examples table",
+        "record": ".cache/seo-observations/2026-12-09.json",
+        "note": "Latest crawl is not evidence of first actual crawl. Day-only table values preserved without invented time/timezone."
+      }
+    },
+    {
+      "path": "/ai-clothes-swap",
+      "launch_date": "2026-11-20",
+      "first_observed_crawl_at": null,
+      "first_observed_impression_date": null,
+      "first_observed_top50_date": null,
+      "indexed": false,
+      "google_canonical": null,
+      "declared_canonical": "https://pixform.ai/ai-clothes-swap",
+      "last_crawl_at": null,
+      "keyword_impressions": null,
+      "evidence": {
+        "source": "docs/CLOTHES_SWAP_PRODUCTION_ACCEPTANCE_2026-11-20.json",
+        "deployment_version": "f450bc7a-ab1e-4524-9502-627a28c8d177",
+        "production_url": "https://pixform.ai/ai-clothes-swap",
+        "confirmed_at": "2026-11-21"
+      },
+      "note": "Launch evidenced by authorized production acceptance; live indexable200 verified Nov21. GSC index/crawl/impression data not read on this ordinary health day and remain null.",
+      "gsc_observation": {
+        "observed_at": "2026-12-09",
+        "source": "GSC URL Inspection",
+        "record": ".cache/seo-observations/2026-12-09.json",
+        "exclusion": "Google 无法识别此网址",
         "last_crawl_at": null,
         "google_canonical_status": "not applicable",
-        "declared_canonical_status": "not applicable in GSC; live HTML self canonical verified"
+        "declared_canonical_status": "not applicable in GSC; live HTML self canonical verified",
+        "note": "No referring sitemap detected in URL Inspection, while submitted sitemap report readDec7 success9URLs; retain both independent observations."
       }
     }
   ],

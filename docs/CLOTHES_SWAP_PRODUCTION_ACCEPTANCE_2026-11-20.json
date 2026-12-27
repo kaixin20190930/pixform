@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-20",
+  "scope": "AI Clothes Swap production deployment and one real generation",
+  "status": "production_deployed_and_acceptance_passed",
+  "production_url": "https://pixform.ai/ai-clothes-swap",
+  "initial_production_version": "db2dde83-84e7-4aa9-9c30-e5273e6f567b",
+  "credits_per_image": 10,
+  "model": "fal-ai/gemini-3.1-flash-image-preview/edit",
+  "authentication": {
+    "method": "Reused existing production Google session",
+    "google_oauth_retested": false,
+    "oauth_configuration_changed": false
+  },
+  "paid_test": {
+    "calls": 1,
+    "estimated_usd": 0.08,
+    "estimate_basis": "1K published model rate recorded in the same-day model review; not a provider invoice",
+    "budget_cap_usd": 1,
+    "stripe_transactions": 0
+  },
+  "credits": {
+    "before_test_grant": 0,
+    "authorized_test_grant": 10,
+    "before_generation": 10,
+    "final": 0,
+    "reservation": [
+      {
+        "job_id": "b9fdb539-29d4-4299-b0b2-7d0470e0589c",
+        "tool": "ai-clothes-swap",
+        "credits": 10,
+        "state": "captured"
+      }
+    ],
+    "ledger": [
+      {
+        "delta": -10,
+        "reason": "generation_reserve",
+        "balance_after": 0,
+        "ref_id": "b9fdb539-29d4-4299-b0b2-7d0470e0589c"
+      },
+      {
+        "delta": 10,
+        "reason": "acceptance_test",
+        "balance_after": 10,
+        "ref_id": "clothes-production-acceptance-2026-11-20"
+      }
+    ]
+  },
+  "job": {
+    "id": "b9fdb539-29d4-4299-b0b2-7d0470e0589c",
+    "status": "succeeded",
+    "prediction_id": "01a1f81f-510c-7981-bbcb-dde8604505f8",
+    "credits_reserved": 10,
+    "error": null,
+    "created_at": 1795164150741,
+    "completed_at": 1795164182573,
+    "expires_at": 1795167782573,
+    "output_type": "image/png"
+  },
+  "duration_seconds": 31.832,
+  "download": {
+    "format": "PNG",
+    "width": 843,
+    "height": 1264,
+    "bytes": 1153865,
+    "sha256": "90a7204aeba4119a42578af95ae1006ec02716139d3d9bd394b161d9f41f883e",
+    "browser_download": true,
+    "result_path": "docs/validation-assets/clothes-production-2026-11-20/result.png"
+  },
+  "visual_review": "Reference black top and white geometric print are present; visually coherent single-person result. This sample does not establish universal identity, pose or detail preservation.",
+  "browser": {
+    "generation": true,
+    "balance_after": 0,
+    "download": true,
+    "screenshot": "docs/validation-assets/clothes-production-2026-11-20/browser-result.png"
+  },
+  "release_checks": {
+    "existing_healthy_session_reused": true,
+    "production_FAL_KEY_reused": true,
+    "navigation_and_footer_entry_present": true,
+    "initial_seo_smoke_findings": [
+      "Stale expected multiple-face FAQ count: 9; actual 10 after the earlier head-swap FAQ addition.",
+      "New tool cost row and FAQ increased pricing page to 715 words; shortened introductory copy without changing billing policy."
+    ],
+    "seo_production_smoke": "passed",
+    "pricing_visible_words": 698,
+    "clothes_faq_count": 8,
+    "faq_visible_schema_alignment": true,
+    "production_page": {
+      "status": 200,
+      "canonical": "https://pixform.ai/ai-clothes-swap",
+      "robots": "index, follow",
+      "x_robots": null,
+      "has_10_credits": true,
+      "has_studio": true
+    },
+    "sitemap_includes_clothes": true,
+    "diff_check": "passed",
+    "cloudflare_build": "passed_after_existing_dependency_advisory_reminder"
+  },
+  "notes": [
+    "No production Stripe payment or login regression test was performed.",
+    "Build reports an existing Next.js dependency security advisory; upgrade was not performed in this feature deployment."
+  ],
+  "production_version": "f450bc7a-ab1e-4524-9502-627a28c8d177",
+  "cli_authorization_recovery": {
+    "device_authorization": "succeeded",
+    "original_observed_failures": [
+      "macOS hostname lookup timed out even though direct DNS resolution returned an address",
+      "sandbox prevented writing standard Wrangler credentials"
+    ],
+    "workaround": "Temporary ignored process-local Cloudflare/Pixform DNS lookup shim plus approved out-of-sandbox credential storage; system DNS and product authentication unchanged"
+  }
+}

@@ -4,6 +4,8 @@ import type { D1Database, R2Bucket } from "@cloudflare/workers-types";
 export type Env = {
   DB: D1Database;
   FAL_KEY?: string;
+  CLOTHES_PREVIEW_ENABLED?: string;
+  CLOTHES_ENABLED?: string;
   TEXT_REMOVER_PREVIEW_ENABLED?: string;
   TEXT_REMOVER_ENABLED?: string;
   COLORING_PREVIEW_ENABLED?: string;

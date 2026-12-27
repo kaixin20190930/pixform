@@ -1,13 +1,15 @@
 // The adapter generates this module at build time.
 import app from "./.open-next/worker.js";
 import { sweep } from "./lib/cleanup";
-import { canonicalRedirectLocation } from "./lib/canonical-url";
+import { canonicalRedirectLocation, faceSwapRedirect } from "./lib/canonical-url";
 import type { Env } from "./lib/cloudflare";
 import type { ExecutionContext, ScheduledController } from "@cloudflare/workers-types";
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext) {
     const url = new URL(request.url);
+    const faceRedirect = faceSwapRedirect(request.url);
+    if (faceRedirect) return faceRedirect;
     const canonicalLocation = canonicalRedirectLocation(request.url);
     if (canonicalLocation) return Response.redirect(canonicalLocation, 308);
     const response = await app.fetch(request, env, ctx);

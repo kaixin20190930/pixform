@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
+import { notFound } from "next/navigation";
+import { ANTIGRAVITY_GUIDE_PUBLISHED } from "@/lib/release";
 
 const path = "/nano-banana-3-antigravity";
 const url = `https://pixform.ai${path}`;
@@ -40,6 +42,7 @@ const prompts = [
 ] as const;
 
 export default function AntigravityGuide() {
+  if (!ANTIGRAVITY_GUIDE_PUBLISHED) notFound();
   const schema = [
     {
       "@context": "https://schema.org",

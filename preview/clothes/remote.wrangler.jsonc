@@ -1,0 +1,54 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "pixform-clothes-preview",
+  "account_id": "23e53b75ddd6ee2d8b80031f6a1e45e0",
+  "main": "../../worker.ts",
+  "compatibility_date": "2026-10-20",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "workers_dev": true,
+  "routes": [],
+  "assets": {
+    "directory": "../../.open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "pixform-clothes-preview"
+    }
+  ],
+  "vars": {
+    "APP_ORIGIN": "https://pixform-clothes-preview.liukai19911010.workers.dev",
+    "CLOTHES_PREVIEW_ENABLED": "true",
+    "BILLING_ENABLED": "true",
+    "COLORING_ENABLED": "false",
+    "TEXT_REMOVER_ENABLED": "false",
+    "GENERATION_ENABLED": "false",
+    "MULTIPLE_FACE_SWAP_ENABLED": "false"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pixform-clothes-preview",
+      "database_id": "56966acc-1213-40a0-b7bc-7b975bba6e03",
+      "migrations_dir": "../../migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "pixform-clothes-preview"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  },
+  "observability": {
+    "enabled": false
+  }
+}

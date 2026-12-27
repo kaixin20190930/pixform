@@ -9,6 +9,9 @@ const config: NextConfig = {
   ...(process.env.PIXFORM_ISOLATED_PREVIEW === "1" ? { distDir: ".next-coloring-preview" } : {}),
   poweredByHeader: false,
   trailingSlash: false,
+  async redirects() {
+    return [{ source: "/face-swap", destination: "/multiple-face-swap", statusCode: 301 }];
+  },
   async headers() {
     return [
       ...(process.env.PIXFORM_ISOLATED_PREVIEW === "1" ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : []),

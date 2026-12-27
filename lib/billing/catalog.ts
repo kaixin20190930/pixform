@@ -1,4 +1,5 @@
 export const TOOL_RATES = {
+  "ai-clothes-swap": 10,
   "image-to-image": 1,
   "text-remover": 1,
   "photo-to-coloring-page": 2,

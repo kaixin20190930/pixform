@@ -1,0 +1,12 @@
+export const clothesTitle = "AI Clothes Swap — Change Your Outfit in a Photo | Pixform";
+export const clothesDescription = "Try AI clothes swap with one person photo and one top reference. 10 credits per image, 10 free with Google sign-in. Preview and download your new look.";
+export const clothesFaqs = [
+  ["How does AI clothes swap work?", "Upload one clear adult person photo and one upper-body garment reference. Confirm permission, review the 10-credit cost and generate one styling preview. Check the result before downloading."],
+  ["How many credits does a clothes swap cost?", "Each generation costs 10 credits. Credits are reserved when processing starts and confirmed after a valid result is saved. System failures return the reserved credits. Downloading the saved result again is free."],
+  ["Can I try AI clothes swap for free?", "New accounts receive 10 welcome credits once with Google sign-in, enough for one 10-credit clothes swap. No credit card is required for the welcome balance. Another generation costs another 10 credits."],
+  ["Which clothes can I use?", "Start with one T-shirt, Polo, shirt, blazer or ordinary jacket. Use a complete, clear top on a simple background. This version is for upper-body clothing, not trousers, dresses, whole outfits or multiple people."],
+  ["Will my face, pose and background stay exactly the same?", "The model tries to preserve the person and scene, but may change facial details, pose, hands, background or other clothing. Side profiles and occlusions are less reliable. This is a creative preview, not an exact edit guarantee."],
+  ["Does this show the exact fit or reproduce logos perfectly?", "No. AI can change fabric texture, garment length, closures, lettering and printed details. A preview cannot establish your clothing size, fabric feel or real-world fit. Inspect important details and keep your original photo."],
+  ["What happens if generation fails or I dislike the result?", "A technical failure returns the reserved credits. A completed image with an appearance you dislike is different from a technical failure; visual quality is not automatically scored. Review the limitations before starting another paid generation, or contact support for help."],
+  ["Can I use clothes swap on my phone?", "Yes, use a current browser to upload JPG, PNG or WebP images under 10 MB each. Google sign-in is required. Download the PNG within one hour of completion; unfinished tasks expire after two hours. Only upload images you have permission to use."],
+] as const;

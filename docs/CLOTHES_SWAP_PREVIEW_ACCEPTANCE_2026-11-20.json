@@ -1,0 +1,232 @@
+{
+  "date": "2026-11-20",
+  "scope": "AI Clothes Swap isolated Cloudflare preview only",
+  "status": "preview_acceptance_passed_not_production",
+  "preview_url": "https://pixform-clothes-preview.liukai19911010.workers.dev/ai-clothes-swap",
+  "preview_version": "c8285ec8-a5b1-41a0-b889-5fcb5f9faae1",
+  "model": "fal-ai/gemini-3.1-flash-image-preview/edit",
+  "pricing_credits": 9,
+  "scope_limits": [
+    "One adult person",
+    "One upper-body garment reference",
+    "One color PNG",
+    "No model picker, automatic fallback or automatic resubmission"
+  ],
+  "authentication": {
+    "method": "Seeded normal Better Auth signed session in isolated D1",
+    "google_oauth_retested": false,
+    "reason": "Production Google login already exists; separate preview client not required for post-login tool acceptance",
+    "production_oauth_config_changed": false,
+    "temporary_session_importer_removed": true
+  },
+  "paid_test": {
+    "calls": 1,
+    "estimated_usd": 0.08,
+    "estimate_basis": "1K model published price; provider invoice not queried",
+    "budget_cap_usd": 1,
+    "stripe_transactions": 0
+  },
+  "job": {
+    "id": "f17d0c84-0802-4592-8390-bdbae1112027",
+    "status": "succeeded",
+    "prediction_id": "01a1f7fa-bb05-79e3-b49e-67f6731dd993",
+    "created_at": 1795161753581,
+    "completed_at": 1795161795288,
+    "expires_at": 1795165395288,
+    "credits_reserved": 9,
+    "error": null
+  },
+  "credits": {
+    "initial": 10,
+    "final": 1,
+    "reservation": [
+      {
+        "job_id": "f17d0c84-0802-4592-8390-bdbae1112027",
+        "tool": "ai-clothes-swap",
+        "credits": 9,
+        "state": "captured"
+      }
+    ],
+    "ledger": [
+      {
+        "delta": -9,
+        "reason": "generation_reserve",
+        "balance_after": 1
+      },
+      {
+        "delta": 10,
+        "reason": "signup",
+        "balance_after": 10
+      }
+    ]
+  },
+  "api_acceptance": {
+    "replay_status": 202,
+    "replay_job_status": "succeeded",
+    "download_status": 200,
+    "download_type": "image/png",
+    "download_disposition": "attachment; filename=\"pixform-ai-clothes-swap.png\"",
+    "download_matches_browser": true,
+    "download_sha256": "16bfaa61a1720af168813730646bd2521c38943085eff437c3d30577eebdf770",
+    "duration_seconds": 41.707,
+    "result_retention_seconds": 3600.0
+  },
+  "browser": {
+    "two_file_uploads": true,
+    "consent_gates_button": true,
+    "generated_result": true,
+    "download": true,
+    "original_toggle": true,
+    "refresh_resumes_same_task": true,
+    "mobile_width": 390,
+    "document_width": 390,
+    "final_balance_visible": 1
+  },
+  "seo": {
+    "/ai-clothes-swap": {
+      "status": 200,
+      "x_robots": "noindex, nofollow",
+      "has_clothes_link": true,
+      "robots": "noindex, nofollow",
+      "canonical": "https://pixform.ai/ai-clothes-swap",
+      "faq_count": 8,
+      "faq_matches": true,
+      "main_words": 1096
+    },
+    "/pricing": {
+      "status": 200,
+      "x_robots": "noindex, nofollow",
+      "has_clothes_link": true
+    },
+    "/": {
+      "status": 200,
+      "x_robots": "noindex, nofollow",
+      "has_clothes_link": true
+    },
+    "/multiple-face-swap": {
+      "status": 200,
+      "x_robots": "noindex, nofollow",
+      "has_clothes_link": true
+    },
+    "/sitemap.xml": {
+      "status": 200,
+      "x_robots": "noindex, nofollow",
+      "has_clothes_link": false,
+      "contains_clothes": false
+    }
+  },
+  "verification": {
+    "typecheck": "passed",
+    "cloudflare_build": "passed after security reminder retry",
+    "focused_tests": "8 passed",
+    "diff_check": "passed"
+  },
+  "production": {
+    "deployed": false,
+    "clothes_page_status": 404,
+    "latest_deployment_id": "e83fd6fc-26f1-4459-8f9b-68a04ce42f19",
+    "latest_version_id": "55a80811-6431-4345-abad-0658d37166b5",
+    "latest_created_on": "2026-11-19T15:55:02.172137Z",
+    "unchanged_from_start": true
+  },
+  "remaining_before_production": [
+    "Address existing dependency security advisories before production release",
+    "Enable clothes only after separate production deployment authorization; production Google OAuth remains unchanged",
+    "Production Google callback, 10-credit generation, ledger and download acceptance still needed; no real Stripe payment requested"
+  ],
+  "existing_dependency_audit": {
+    "registry": "official npm",
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 8,
+      "high": 4,
+      "critical": 0,
+      "total": 12
+    },
+    "note": "Existing dependency findings, outside this feature implementation scope; no claim that every advisory is exploitable here"
+  },
+  "artifacts": [
+    "docs/validation-assets/clothes-preview-2026-11-20/result.png",
+    "docs/validation-assets/clothes-preview-2026-11-20/comparison.jpg",
+    "docs/validation-assets/clothes-preview-2026-11-20/browser-result.png",
+    "docs/validation-assets/clothes-preview-2026-11-20/mobile-result.png"
+  ],
+  "git_committed": false,
+  "pricing_update": {
+    "date": "2026-11-20",
+    "new_credits_per_image": 10,
+    "reason": "User requested 10 credits per clothes swap",
+    "historical_paid_test_note": "The earlier real generation was charged 9 credits and remains recorded unchanged. New 10-credit charge and refund paths are covered by focused SQLite/mock-provider tests; no additional paid generation.",
+    "checks": "8 tests passed; typecheck and diff check passed",
+    "preview_deployment_status": "uploaded_and_live_content_verified_cli_finalization_failed_auth_expired",
+    "live_production_status": {
+      "/": {
+        "status": 200,
+        "location": null
+      },
+      "/multiple-face-swap": {
+        "status": 200,
+        "location": null
+      },
+      "/photo-to-coloring-page": {
+        "status": 200,
+        "location": null
+      },
+      "/text-remover": {
+        "status": 200,
+        "location": null
+      },
+      "/face-swap": {
+        "status": 301,
+        "location": "https://pixform.ai/multiple-face-swap"
+      },
+      "/ai-clothes-swap": {
+        "status": 404,
+        "location": null
+      },
+      "/pricing": {
+        "status": 200,
+        "location": null
+      },
+      "/account": {
+        "status": 200,
+        "location": null
+      }
+    },
+    "insufficient_balance_guard": {
+      "status": 402,
+      "body": {
+        "error": "You need 10 credits for this generation.",
+        "code": "INSUFFICIENT_CREDITS"
+      }
+    },
+    "extra_paid_generations": 0,
+    "live_preview_checks": {
+      "/": {
+        "status": 200,
+        "contains_old_9_credit_copy": false,
+        "contains_10_credit_copy": true
+      },
+      "/ai-clothes-swap": {
+        "status": 200,
+        "contains_old_9_credit_copy": false,
+        "contains_10_credit_copy": true
+      },
+      "/pricing": {
+        "status": 200,
+        "contains_old_9_credit_copy": false,
+        "contains_10_credit_copy": true
+      }
+    },
+    "deployment_note": "Latest upload is serving 10-credit copy on home, tool and pricing. CLI exited nonzero after upload when finalizing because Cloudflare OAuth expired; latest version id and trigger reconciliation not confirmed. Existing preview schedule was already configured; production not deployed.",
+    "cloudflare_reauthentication_required_before_next_deployment": true
+  },
+  "current_configured_credits_per_image": 10,
+  "billing_followup": {
+    "database_events": 4,
+    "unprocessed_events": 0,
+    "latest_received_shanghai": "2026-10-29 14:27:57",
+    "note": "Does not validate current Stripe delivery or key rotation. Current webhook source only detects sk_live_ as production; rk_live_ compatibility must be corrected before rotating to a restricted live key."
+  }
+}

@@ -3,6 +3,19 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { pendingCheckoutAction, type PendingCheckout } from "../lib/billing/checkout.ts";
+import { stripeKeyLiveMode } from "../lib/billing/stripe-mode.ts";
+
+test("full and restricted Stripe keys preserve live/test mode isolation",()=>{
+  for (const prefix of ["sk", "rk"]) {
+    assert.equal(stripeKeyLiveMode(`${prefix}_live_fixture`),true);
+    assert.equal(stripeKeyLiveMode(`${prefix}_test_fixture`),false);
+    assert.notEqual(stripeKeyLiveMode(`${prefix}_test_fixture`),true);
+    assert.notEqual(stripeKeyLiveMode(`${prefix}_live_fixture`),false);
+  }
+  for (const key of ["", "sk_live_", "rk_test_", "pk_live_fixture", "whsec_fixture", "unknown", " rk_live_fixture", "sk_org_live_fixture"]) {
+    assert.equal(stripeKeyLiveMode(key),null);
+  }
+});
 
 function fixture(){const db=new DatabaseSync(":memory:");for(const file of ["0001_initial.sql","0002_daily_metrics.sql","0003_auth_billing.sql","0004_billing_safety.sql"])db.exec(readFileSync(new URL(`../migrations/${file}`,import.meta.url),"utf8"));db.prepare("INSERT INTO billing_accounts(user_id,updated_at) VALUES ('u1',1)").run();return db;}
 function grant(db:DatabaseSync,id:string,credits:number,bucket="permanent",reset=0){db.prepare("INSERT INTO credit_grants(id,user_id,bucket,source,credits,reset_existing,external_ref,created_at) VALUES (?, 'u1',?,'test',?,?,?,1)").run(id,bucket,credits,reset,`ref:${id}`);}

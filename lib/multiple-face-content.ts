@@ -1,4 +1,4 @@
-export const multipleTitle = "Multiple Face Swap — Several Faces, One Photo | Pixform";
+export const multipleTitle = "Multiple Face Swap — Swap Several Faces in One Photo";
 export const multipleDescription = "Multiple face swap in one photo: pick up to five faces and change them with one reference face. 2 credits per face, 10 free with Google sign-in.";
 export const multipleFaqs = [
  ["Can I swap more than one face at once?", "Yes. Upload a group photo, choose one reference face and select up to five detected faces. Pixform processes each selected region from the original photo and combines the results into one image."],
@@ -10,4 +10,5 @@ export const multipleFaqs = [
  ["Does it work on side profiles or covered faces?", "Front-facing, unobstructed faces work best. Strong side profiles, masks, hair and hands can prevent detection or produce a poor blend. Faces need at least 40 by 40 pixels after preparation, and more detail usually gives better results. Missing faces cannot be selected manually."],
  ["Do I need an account?", "Yes. Sign in with Google to use your credits and create a result. New accounts receive 10 free credits once. No credit card is needed to use the welcome credits."],
  ["Can I use multiple face swap on my phone?", "Yes. Use a modern mobile browser, sign in with Google and choose a group photo and one reference portrait. Select up to five detected faces, then download the finished PNG. Older devices may struggle with large photos."],
+ ["Is this a head swapper?", "Pixform swaps selected faces using one reference portrait. It does not replace the whole head, hair or body. For best results, choose clear faces with similar angles."],
 ] as const;
