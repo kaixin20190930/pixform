@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "status": "production_deployed_minimal_acceptance_passed",
+  "production_url": "https://pixform.ai",
+  "commit": "d8d565d686d5c8737ede14c5eab697907264c2d9",
+  "worker": "pixform",
+  "account_id": "23e53b75ddd6ee2d8b80031f6a1e45e0",
+  "previous_version": "f450bc7a-ab1e-4524-9502-627a28c8d177",
+  "production_version": "92bda1e2-e2d2-4bf9-8cb9-118722d44c04",
+  "release_scope": [
+    "Reconciled existing five tools and face-swap301 production baseline",
+    "Stripe full/restricted live/test key recognition fix",
+    "Next.js16.4.5 security patch",
+    "Unaccepted Antigravity tutorial remains disabled"
+  ],
+  "preflight": {
+    "committed_manifest": "36 code/config/dependency files checked against Git HEAD and preparation manifest",
+    "guide_flag": "ANTIGRAVITY_GUIDE_PUBLISHED=false",
+    "cloudflare_build": "passed; Next16.4.5, OpenNext1.20.12",
+    "prior_focused_validation": "Reuse docs/P0_RELEASE_PREPARATION_2026-12-27.json; no repeated model/login/payment tests",
+    "rollback_source": "Read-only wrangler deployments list before deployment"
+  },
+  "deployment": {
+    "command": "OPEN_NEXT_DEPLOY=true WRANGLER_LOG_PATH=.cache/p0-production/wrangler-logs npx wrangler deploy --keep-vars",
+    "result": "success; Worker uploaded, production routes and existing cron activated",
+    "reason_for_direct_cli": "OpenNext wrapper cache stages reported no population needed, but its process/local registry and network attempts failed. Used its existing built artifact through the standard inner Wrangler deploy command; no source or system DNS change.",
+    "secret_rotation": false,
+    "migrations_applied": false,
+    "production_variables": "Preserved with --keep-vars; existing tool flags retained",
+    "build_id": "cCdJtOYBd8yyLleQZivzQ"
+  },
+  "acceptance": {
+    "checkedAt": "2026-12-27T11:54:20.313Z",
+    "repositorySmoke": "passed with bounded transport-only retries; assertions unchanged",
+    "initialAttempts": "first npm smoke and supplemental attempt interrupted by TLS ECONNRESET",
+    "transportRetries": [
+      {
+        "url": "https://pixform.ai/icon?seo-check",
+        "code": "ECONNRESET",
+        "retry": 1
+      }
+    ],
+    "checks": [
+      {
+        "path": "/nano-banana-3-antigravity",
+        "status": 404,
+        "noindex": true
+      },
+      {
+        "path": "/about",
+        "status": 200,
+        "tutorialLink": false
+      },
+      {
+        "path": "/sitemap.xml",
+        "status": 200,
+        "urls": [
+          "https://pixform.ai/",
+          "https://pixform.ai/multiple-face-swap",
+          "https://pixform.ai/pricing",
+          "https://pixform.ai/about",
+          "https://pixform.ai/privacy",
+          "https://pixform.ai/terms",
+          "https://pixform.ai/photo-to-coloring-page",
+          "https://pixform.ai/text-remover",
+          "https://pixform.ai/ai-clothes-swap"
+        ]
+      },
+      {
+        "path": "/BUILD_ID",
+        "status": 200,
+        "matchesBuiltArtifact": true,
+        "buildId": "cCdJtOYBd8yyLleQZivzQ"
+      },
+      {
+        "path": "/api/stripe/webhook",
+        "probe": "no signature",
+        "status": 400,
+        "response": "Missing signature",
+        "validEventSent": false
+      },
+      {
+        "path": "/api/stripe/webhook",
+        "probe": "invalid signature",
+        "status": 400,
+        "response": "Invalid signature",
+        "validEventSent": false
+      }
+    ]
+  },
+  "limitations": [
+    "Webhook production checks exercised unsigned/invalid-signature rejection only, before billing DB processing. No valid Stripe event, real purchase, refund or credit grant was sent.",
+    "Restricted-key signed event paths and duplicate/retry handling were validated locally in the preparation report. Current production key permissions/type and historical Stripe delivery were not separately queried.",
+    "No Google login, paid model generation or download of newly generated output was retested. Existing signed-in customer flows were outside this minimal verification.",
+    "Previously documented non-Next dependency audit findings remain; this deployment does not claim whole-project vulnerability-free status.",
+    "Face-model commercial licensing and tutorial successful-generation acceptance remain outstanding."
+  ],
+  "task_actions": {
+    "real_payments": 0,
+    "refunds": 0,
+    "paid_model_calls": 0,
+    "key_rotations": 0,
+    "valid_webhook_events_sent": 0,
+    "gsc_submissions": 0,
+    "product_source_edits": 0
+  },
+  "evidence": [
+    "docs/P0_RELEASE_PREPARATION_2026-12-27.json",
+    ".cache/p0-production/production-checks.json",
+    "Cloudflare deploy output with version92bda1e2-e2d2-4bf9-8cb9-118722d44c04",
+    "Production BUILD_ID equals local .open-next/assets/BUILD_ID"
+  ],
+  "git_status_note": "This report archives production acceptance for the already-pushed release commit. Report archival does not redeploy production; unrelated operations and historical validation changes are excluded."
+}
