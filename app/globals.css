@@ -19,3 +19,9 @@
 @media(max-width:600px){.header{height:auto;flex-wrap:wrap;gap:12px;padding-top:16px;padding-bottom:16px}.header nav{width:100%;justify-content:space-between;gap:10px}.header nav .coloring-nav{font-size:11px;white-space:nowrap}}
 
 @media(max-width:600px){.header nav{flex-wrap:wrap;justify-content:flex-start;gap:12px}.header nav .text-remover-nav{font-size:11px;white-space:nowrap}}
+
+.account-actions{flex-wrap:wrap}.account-summary{max-width:48rem;margin:2rem 0}.account-summary dl{margin:1rem 0}.account-summary dl>div{display:grid;grid-template-columns:minmax(10rem,1fr) 2fr;gap:1rem;padding:.75rem 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}.account-summary dt{font-weight:600}.account-summary dd{margin:0}@media(max-width:600px){.account-summary dl>div{grid-template-columns:1fr;gap:.3rem}}
+
+.job-support{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:8px;overflow-wrap:anywhere}
+.job-support code{user-select:all}
+.job-support a{color:inherit;text-decoration:underline;font-weight:600}

@@ -13,9 +13,9 @@ export default function About() {
     <h1>About Pixform</h1>
     <p><Link href="/">Pixform</Link> is a small creative tool for turning photos you already own into versions you have not seen yet. Start with an image, choose a direction — watercolor, pencil, anime or pixel art — and download the result. There is no editor to learn and no timeline to manage.</p>
     <h2>Made for experimentation</h2>
-    <p>The distance between an idea and an image should feel smaller. We build one task per page rather than one giant editor: <Link href="/">Image to Image</Link>, for changing the treatment of a photo you have, and <Link href="/face-swap">AI Face Swap</Link>, for putting a chosen face into a chosen scene. The first release does these two things and tries to do them well.</p>
+    <p>Each Pixform tool focuses on one task. Use <Link href="/">Image to Image</Link> to restyle a photo or <Link href="/multiple-face-swap">Multiple Face Swap</Link> to replace up to five selected faces in a group photo with one reference face.</p>
     <h2>What you get</h2>
-    <p>A new account starts with <strong>10 free credits</strong> after signing in with Google — no credit card and no trial timer. Image to Image costs 1 credit per image, and Face Swap costs 2 per successful swap. When the free credits run out, <Link href="/pricing">Pro and credit packs</Link> add more; failed generations are refunded automatically.</p>
+    <p>A new account starts with <strong>10 free credits</strong> after signing in with Google — no credit card and no trial timer. Image to Image costs 1 credit per image, and Multiple Face Swap costs 2 credits per selected face. When the free credits run out, <Link href="/pricing">Pro and credit packs</Link> add more; failed generations are refunded automatically.</p>
     <h2>What to expect</h2>
     <p>AI can surprise you, and it can also change details you wanted to keep. Pixform is for creative reinterpretation, not guaranteed likeness or precise restoration. Always review the result before sharing it, and keep the original — it stays yours.</p>
     {ANTIGRAVITY_GUIDE_PUBLISHED && <><h2>Guides</h2>

@@ -1,13 +1,14 @@
 "use client";
+import { JobError, JobFailure } from "./JobError";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 
-type JobView = { token?: string; status: string; output?: string; error?: string };
+type JobView = { jobId?: string; token?: string; status: string; output?: string; error?: string };
 export default function TextRemoverStudio({ preview = true }: { preview?: boolean }) {
   const { data: session, isPending } = authClient.useSession();
   const [file,setFile] = useState<File|null>(null), [original,setOriginal] = useState("");
-  const [credits,setCredits] = useState<number|null>(null), [status,setStatus] = useState("idle"), [error,setError] = useState("");
+  const [credits,setCredits] = useState<number|null>(null), [status,setStatus] = useState("idle"), [error,setError] = useState<string | Error>("");
   const [result,setResult] = useState(""), [token,setToken] = useState("");
   const input = useRef<HTMLInputElement>(null), active = useRef(false), requestId = useRef("");
   const mounted = useRef(true);
@@ -52,7 +53,7 @@ export default function TextRemoverStudio({ preview = true }: { preview?: boolea
         if(!mounted.current)return;
         setStatus(job.status);
         if(job.status==="succeeded"&&job.output){setResult(job.output);window.dispatchEvent(new Event("pixform:credits"));return;}
-        if(job.status==="failed"){sessionStorage.removeItem("pixform:text-remover:request");setToken("");requestId.current="";throw new Error(job.error || "Generation failed. Reserved credits were returned.");}
+        if(job.status==="failed"){sessionStorage.removeItem("pixform:text-remover:request");setToken("");requestId.current="";throw new JobFailure(job.error || "Generation failed. Reserved credits were returned.", job.jobId);}
         await new Promise(resolve=>setTimeout(resolve,2000));
         const response=await fetch("/api/jobs",{headers:{Authorization:`Bearer ${access}`},cache:"no-store"});
         const update=await response.json();
@@ -60,7 +61,7 @@ export default function TextRemoverStudio({ preview = true }: { preview?: boolea
         job=update;
       }
       throw new Error("The model is taking longer than expected. Use Check request to continue without starting another generation.");
-    } catch(e) {if(mounted.current){setStatus("paused");setError(e instanceof Error?e.message:"Check this request again shortly.");}} finally {active.current=false;window.dispatchEvent(new Event("pixform:credits"));}
+    } catch(e) {if(mounted.current){setStatus("paused");setError(e instanceof Error ? e : "Check this request again shortly.");}} finally {active.current=false;window.dispatchEvent(new Event("pixform:credits"));}
   }
   async function download() {
     try { const response=await fetch("/api/download",{headers:{Authorization:`Bearer ${token}`}});if(!response.ok)throw new Error();const blob=await response.blob();const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="pixform-text-removed.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000); } catch {setError("The download is unavailable or expired.");}
@@ -71,5 +72,5 @@ export default function TextRemoverStudio({ preview = true }: { preview?: boolea
     <p className="slot-hint">Best for solid walls, flat colors and gentle gradients. Text over faces, fine textures and busy backgrounds can leave visible patches.</p>
     <button className="generate" disabled={(!file&&!token)||(!marked&&!token)||busy||isPending||!!result||!!session&&credits!==null&&credits<1&&!token} onClick={generate}>{busy?"Removing text…":token?"Check request":!session?"Sign in to remove text · 1 credit":"Remove selected text · 1 credit"}</button>
     <p className="availability">1 credit per edit{credits!==null?` · ${credits} available`:" · 10 welcome credits with Google sign-in"}. <Link href="/pricing">See pricing</Link></p>
-    </div><div className="result-panel face-result"><div className="result-heading"><span>Your edited image</span><span className="live-label">{result?"RESULT":"PREVIEW"}</span></div><div className={`result-canvas ${result?"complete":""}`}>{result?<img src={result} alt="Edited image" width={1024} height={1024}/>:busy?<div className="waiting" role="status"><span className="spinner" aria-hidden/><p>{status==="uploading"?"Preparing your photo":"Removing selected text"}</p><progress aria-label="Removing selected text"/><small>Processing times vary. A checked request does not start another generation.</small></div>:<div className="empty-result"><p>Your image.<br/><em>Without the text.</em></p><small>Brush over the letters you want to remove.</small></div>}</div><div className="result-actions">{result?<><button className="dark-button" onClick={download}>Download PNG ↓</button><button onClick={()=>{sessionStorage.removeItem("pixform:text-remover:request");setResult("");setToken("");requestId.current="";setStatus("idle");}}>Edit mask · next edit costs 1 credit</button><button onClick={another}>Use another photo</button></>:<span>PNG download · Temporary storage</span>}</div></div></div>{error&&<p className="error" role="alert">{error}</p>}</div>;
+    </div><div className="result-panel face-result"><div className="result-heading"><span>Your edited image</span><span className="live-label">{result?"RESULT":"PREVIEW"}</span></div><div className={`result-canvas ${result?"complete":""}`}>{result?<img src={result} alt="Edited image" width={1024} height={1024}/>:busy?<div className="waiting" role="status"><span className="spinner" aria-hidden/><p>{status==="uploading"?"Preparing your photo":"Removing selected text"}</p><progress aria-label="Removing selected text"/><small>Processing times vary. A checked request does not start another generation.</small></div>:<div className="empty-result"><p>Your image.<br/><em>Without the text.</em></p><small>Brush over the letters you want to remove.</small></div>}</div><div className="result-actions">{result?<><button className="dark-button" onClick={download}>Download PNG ↓</button><button onClick={()=>{sessionStorage.removeItem("pixform:text-remover:request");setResult("");setToken("");requestId.current="";setStatus("idle");}}>Edit mask · next edit costs 1 credit</button><button onClick={another}>Use another photo</button></>:<span>PNG download · Temporary storage</span>}</div></div></div><JobError error={error} /></div>;
 }

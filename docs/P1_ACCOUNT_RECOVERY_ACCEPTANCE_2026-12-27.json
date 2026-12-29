@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "status": "implemented_local_acceptance_passed_not_deployed",
+  "base_commit": "22a418bacdbe55d803d2c23a772564c656c18c25",
+  "scope": [
+    "Account-page sign-out using existing Better Auth client",
+    "Subscription plan/status/renewal-or-cancellation date and separate subscription/permanent credit expiry",
+    "Homepage image task refresh recovery and request-id replay protection; retain existing other-tool recovery"
+  ],
+  "implementation": {
+    "signout": "Existing authClient.signOut; clear Pixform sessionStorage keys after success, then reload to homepage; failure remains retryable",
+    "subscription": "Uses existing billing_accounts fields; no Stripe API calls on account-page load",
+    "credit_expiry": "Latest non-revoked subscription grant expires_at, independent of subscription.current_period_end; unknown dates are not invented. Permanent credits have no expiry. UTC dates labeled explicitly.",
+    "recovery": "Save only task id/style/token/owner in tab sessionStorage before POST; on refresh query existing task. Tokenless lookup requires current session, matching owner, image-to-image tool and non-expired record. No new job or credit reservation during lookup. Existing GET polling/expiry remain in place.",
+    "duplicate_submission": "Optional requestId reuses same owned/style-matching non-expired job before reserve/provider call. Existing request format without requestId remains supported.",
+    "unknown_response": "Keep original request id; Check existing job uses GET and never auto-resubmits. A tokenless404 remains unresolved instead of silently starting another generation.",
+    "auth_transient": "Do not discard saved tasks while waiting for authenticated session.",
+    "no_migration": true,
+    "rates_or_expiry_policy_changed": false,
+    "tutorial_published": false
+  },
+  "validation": {
+    "focused_tests": {
+      "command": "node --experimental-strip-types --test tests/p1-account.test.ts tests/billing.test.ts tests/jobs.test.ts",
+      "passed": 17,
+      "failed": 0
+    },
+    "actual_handler_acceptance": {
+      "status": "passed",
+      "scope": "Actual bundled generation and recovery handlers; local SQLite, mocked provider, no remote calls",
+      "checks": [
+        "duplicate submit produces one provider POST and one credit reservation",
+        "lost-response recovery returns existing token without another generation",
+        "other user cannot recover or replay the task",
+        "unauthenticated recovery is rejected",
+        "changed style with same id is rejected",
+        "expired task cannot be recovered"
+      ],
+      "paidCalls": 0,
+      "payments": 0
+    },
+    "typecheck": "passed; also passed inside final Cloudflare build",
+    "cloudflare_build": "passed; Next16.4.5 / OpenNext1.20.12",
+    "source_audit": "passed;81 files",
+    "diff_check": "passed",
+    "browser": {
+      "environment": "Local HTTP fixture at127.0.0.1:18927, actual Studio/SignOutButton and Better Auth browser client; fixture auth endpoints, SQLite and provider data. No production session or credentials.",
+      "passed": [
+        "Processing task restored after reload",
+        "Completed result and Download button restored after another reload",
+        "Account shows Pro Annual, Active/Renewal canceled, cancellation date, independently dated subscription-credit expiry, permanent credits without expiry",
+        "Sign out returns to unauthenticated homepage",
+        "All Pixform task/draft sessionStorage keys removed; unrelated preference preserved"
+      ],
+      "counters": {
+        "generationPosts": 0,
+        "jobGets": 13,
+        "signOutPosts": 1,
+        "storageReports": [
+          {
+            "path": "/",
+            "pixformKeys": [
+              "pixform:image-to-image:request",
+              "pixform:clothes:draft"
+            ],
+            "unrelatedKept": true
+          },
+          {
+            "path": "/",
+            "pixformKeys": [
+              "pixform:image-to-image:request",
+              "pixform:clothes:draft"
+            ],
+            "unrelatedKept": true
+          },
+          {
+            "path": "/",
+            "pixformKeys": [
+              "pixform:image-to-image:request",
+              "pixform:clothes:draft"
+            ],
+            "unrelatedKept": true
+          },
+          {
+            "path": "/account",
+            "pixformKeys": [
+              "pixform:image-to-image:request",
+              "pixform:clothes:draft"
+            ],
+            "unrelatedKept": true
+          },
+          {
+            "path": "/",
+            "pixformKeys": [],
+            "unrelatedKept": true
+          }
+        ],
+        "completed": true
+      },
+      "cua_note": "Chrome connection failed; final validation completed using in-app browser. Routine test tab closed and fixture server stopped.",
+      "limits": "This verifies local UI behavior with fixture auth endpoints, not production Google OAuth/session revocation or Stripe billing events."
+    }
+  },
+  "limits": [
+    "Recovery is for the same tab while server task remains available; no long-term gallery, new retention period or cross-device history.",
+    "Unsubmitted originals/masks are not restored by the new homepage metadata helper. Existing clothes draft handling and other tool recovery remain unchanged.",
+    "No production deployment, migration, credential change, real payment/refund, paid provider call or production credit change.",
+    "Changes and this report remain uncommitted; unrelated operations and historical model material untouched."
+  ],
+  "actions": {
+    "production_deployments": 0,
+    "real_payments": 0,
+    "paid_model_calls": 0,
+    "production_credit_grants": 0,
+    "key_rotations": 0,
+    "git_pushes": 0
+  },
+  "files": [
+    {
+      "path": "app/account/page.tsx",
+      "sha256": "8f067aa45dba0981aa9eacc339598e1d6f21a408ad35298fff3cf56ff8972a53"
+    },
+    {
+      "path": "app/api/jobs/route.ts",
+      "sha256": "405839e6a16d3e537ac3a4311412373f05808d0a6586a141a59d7a0c47c234d4"
+    },
+    {
+      "path": "app/globals.css",
+      "sha256": "c1909a659bf02924daf799a5b9661d075e32207a0dbf3cc2a96989eda893ee80"
+    },
+    {
+      "path": "components/BillingAction.tsx",
+      "sha256": "35ea3674c424e570abf5cca510b45c4b1efcdd5d75a75cc7ab0d8a5bba8842f6"
+    },
+    {
+      "path": "components/Studio.tsx",
+      "sha256": "c254962e8e991ba094f7096338189fbd2982717c0aea6886462034f9ffd480d8"
+    },
+    {
+      "path": "lib/billing/account-summary.ts",
+      "sha256": "438813ff9a4bf5afd7b48c5e585fb033c225beb493127aa50874869f5ea9db3c"
+    },
+    {
+      "path": "lib/billing/credits.ts",
+      "sha256": "a6606aaed45c633b76db701015299a6db1e6f593e6bde1130da58cf62cd6e572"
+    },
+    {
+      "path": "lib/browser-job.ts",
+      "sha256": "6688662843c1ab5aab77a3fa353c048e2405fd1c6f2e33435f7366bd3d227f5c"
+    },
+    {
+      "path": "lib/generate.ts",
+      "sha256": "23a867a7c1c0a6955b5397b61002998beb6de38f967fa10f0213a43aba51c053"
+    },
+    {
+      "path": "lib/jobs.ts",
+      "sha256": "855e40c49ae4ccedffafc7d3d7435b6da4f00c35448795571d89497d7d90e585"
+    },
+    {
+      "path": "tests/jobs.test.ts",
+      "sha256": "75f39ddd05312569018c384ece709777a391cf588101f942fd9d4811924bcc01"
+    },
+    {
+      "path": "tests/p1-account.test.ts",
+      "sha256": "fa2b538e6e2184219bde01e54f78a7deced21d0ff57293ff4e6a2569e305af72"
+    }
+  ],
+  "references": [
+    "https://better-auth.com/docs/basic-usage#signout",
+    "node_modules/next/dist/docs/01-app/03-api-reference/04-functions/headers.md",
+    "node_modules/next/dist/docs/01-app/03-api-reference/04-functions/use-router.md"
+  ]
+}

@@ -45,6 +45,11 @@ export async function getJob(env: Env, token: string, scope = "job") {
   const job = await env.DB.prepare("SELECT * FROM jobs WHERE id = ? AND expires_at > ?").bind(claims.id, Date.now()).first<Job>();
   return job;
 }
+export async function getOwnedImageJob(env: Env, userId: string, requestId: string) {
+  if (!/^[a-f0-9-]{36}$/.test(requestId)) return null;
+  return env.DB.prepare("SELECT * FROM jobs WHERE id=? AND user_id=? AND tool='image-to-image' AND expires_at>?")
+    .bind(requestId,userId,Date.now()).first<Job>();
+}
 export async function finish(env: Env, job: Job, status: string, error: string | null = null) {
   await env.DB.prepare("UPDATE jobs SET status = ?, error = ?, completed_at = ?, expires_at = ? WHERE id = ?")
     .bind(status, error, Date.now(), Date.now() + 3600000, job.id).run();
@@ -107,5 +112,6 @@ export async function poll(env: Env, job: Job, origin: string) {
 export async function representation(env: Env, job: Job) {
   return { status: ["retrying", "saving"].includes(job.status) ? "processing" : job.status,
     ...(job.status === "succeeded" ? { output: `/api/media/${await sign(env.JOB_SIGNING_SECRET!, job.id, "output", job.expires_at)}` } : {}),
+    ...(["failed", "canceled"].includes(job.status) ? { jobId: job.id } : {}),
     ...(job.error ? { error: job.error } : {}) };
 }

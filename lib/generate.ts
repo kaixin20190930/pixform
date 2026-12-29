@@ -1,5 +1,5 @@
 import { authReady, environment, ready } from "@/lib/cloudflare";
-import { createPrediction, finish, json, type Job } from "@/lib/jobs";
+import { createPrediction, finish, json, representation, type Job } from "@/lib/jobs";
 import { digest, imageType, MAX_BODY_BYTES, MAX_IMAGE_BYTES, sign } from "@/lib/security";
 import { styles } from "@/lib/content";
 import { currentSession } from "@/lib/session";
@@ -38,7 +38,17 @@ export async function handleGeneration(request: Request, faceSwap = false) {
       faceData = new Uint8Array(await face.arrayBuffer()); faceType = imageType(faceData);
       if (!faceType || face.type !== faceType) return json({ error: "Choose a valid JPG, PNG or WEBP face photo." }, 400);
     }
-    const now = Date.now(); const id = crypto.randomUUID();
+    const requestId=form.get("requestId");
+    if(requestId!==null&&(typeof requestId!=="string"||!/^[a-f0-9-]{36}$/.test(requestId)))return json({error:"Choose the photo again to start a new request."},400);
+    const now = Date.now(); const id = requestId as string || crypto.randomUUID();
+    if(requestId){
+      const existing=await env.DB.prepare("SELECT * FROM jobs WHERE id=?").bind(id).first<Job>();
+      if(existing){
+        if(!session||existing.user_id!==session.user.id||existing.style!==style)return json({error:"This request belongs to a different generation."},409);
+        if(existing.expires_at<=now)return json({error:"This result is unavailable or expired."},410);
+        return json({token:await sign(env.JOB_SIGNING_SECRET!,id,"job",existing.expires_at),...await representation(env,existing)},202);
+      }
+    }
     const ipHash = await digest(env.JOB_SIGNING_SECRET!, `ip:${ip}`);
     // D1 serializes the single SQL statement, including the rolling-window check.
     const limit = metered ? 60 : 10;
@@ -63,7 +73,7 @@ export async function handleGeneration(request: Request, faceSwap = false) {
       const exists = await env.DB.prepare("SELECT id FROM jobs WHERE id=?").bind(id).first();
       if (exists) await finish(env, job, "failed", `Unable to confirm generation (${reason})`);
       else if (credits) await settleCredits(env,id,false);
-      return json({ error: "We couldn't confirm that generation started. Please try again later." }, 502);
+      return json({ jobId: id, error: "We couldn't confirm that generation started. Please try again later." }, 502);
     }
     return json({ token: await sign(env.JOB_SIGNING_SECRET!, id, "job", job.expires_at), status: "starting" }, 202);
   } catch { return json({ error: "The image service is temporarily unavailable. Your photo is still selected." }, 503); }

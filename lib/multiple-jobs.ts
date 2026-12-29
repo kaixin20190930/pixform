@@ -55,7 +55,7 @@ export async function generateMultiple(request:Request,env:Env){
     // The manifest remains unready until all crops have been uploaded.
     await env.DB.prepare("UPDATE multiple_face_jobs SET composing_at=0 WHERE job_id=?").bind(id).run();
     return json({token:await sign(env.JOB_SIGNING_SECRET!,id,"job",parent.expires_at),status:"processing",faceCount:children.length,credits},202);
-  }catch(e){if(parent)await finishParent(env,parent,"failed","We couldn't prepare these photos. Your credits were returned.");return json({error:parent?"We couldn't prepare these photos. Your credits were returned.":"Please use clear photos and try again."},503);}
+  }catch(e){if(parent)await finishParent(env,parent,"failed","We couldn't prepare these photos. Your credits were returned.");return json({jobId:parent?.id,error:parent?"We couldn't prepare these photos. Your credits were returned.":"Please use clear photos and try again."},503);}
 }
 
 export async function pollMultiple(env:Env,parent:Job,origin:string){

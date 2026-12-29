@@ -22,6 +22,12 @@ export async function balance(env: Env, userId: string) {
     .bind(userId).first<Balance>();
 }
 
+export async function subscriptionCreditExpiry(env: Env, userId: string) {
+  const grant = await env.DB.prepare("SELECT expires_at FROM credit_grants WHERE user_id=? AND bucket='subscription' AND revoked_at IS NULL ORDER BY created_at DESC, rowid DESC LIMIT 1")
+    .bind(userId).first<{ expires_at: number | null }>();
+  return grant?.expires_at ?? null;
+}
+
 export async function reserveCredits(env: Env, input: { jobId: string; userId: string; tool: ToolKey; credits: number }) {
   const row = await env.DB.prepare(`INSERT INTO credit_reservations
     (job_id,user_id,tool,credits,subscription_used,permanent_used,state,created_at)

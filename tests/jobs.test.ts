@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { createPrediction, poll, type Job } from "../lib/jobs.ts";
+import { createPrediction, getOwnedImageJob, poll, representation, type Job } from "../lib/jobs.ts";
 import { verify } from "../lib/security.ts";
 import { sweep } from "../lib/cleanup.ts";
 import type { Env } from "../lib/cloudflare.ts";
@@ -31,6 +31,28 @@ function fixture() {
   db.prepare("INSERT INTO jobs (id,prediction_id,status,style,attempts,created_at,expires_at) VALUES (?,?,?,?,?,?,?)").run(job.id, job.prediction_id, job.status, job.style, 1, job.created_at, job.expires_at);
   return { db, env, job, objects };
 }
+test("only failed jobs expose a support reference, without provider or access details", async () => {
+  const { db, env, job } = fixture();
+  try {
+    assert.deepEqual(await representation(env, job), { status: "starting" });
+    assert.deepEqual(await representation(env, { ...job, status: "failed", error: "Try again." }),
+      { status: "failed", jobId: job.id, error: "Try again." });
+  } finally { db.close(); }
+});
+test("refresh lookup returns only the owner's unexpired image task without changing the ledger",async()=>{
+  const {db,env,job}=fixture();
+  try {
+    db.prepare("UPDATE jobs SET user_id='owner',tool='image-to-image' WHERE id=?").run(job.id);
+    assert.equal((await getOwnedImageJob(env,"owner",job.id))?.id,job.id);
+    assert.equal(await getOwnedImageJob(env,"other-user",job.id),null);
+    assert.equal(await getOwnedImageJob(env,"owner","invalid"),null);
+    db.prepare("UPDATE jobs SET tool='ai-clothes-swap' WHERE id=?").run(job.id);
+    assert.equal(await getOwnedImageJob(env,"owner",job.id),null);
+    db.prepare("UPDATE jobs SET tool='image-to-image',expires_at=0 WHERE id=?").run(job.id);
+    assert.equal(await getOwnedImageJob(env,"owner",job.id),null);
+    assert.equal(db.prepare("SELECT count(*) n FROM credit_ledger").get()?.n,0);
+  } finally {db.close();}
+});
 test("rolling quota SQL admits ten attempts and rejects the eleventh", () => {
   const { db } = fixture();
   const source = readFileSync(new URL("../lib/generate.ts", import.meta.url), "utf8");

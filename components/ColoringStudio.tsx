@@ -1,13 +1,14 @@
 "use client";
+import { JobError, JobFailure } from "./JobError";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 
-type JobView = { token?: string; status: string; output?: string; error?: string };
+type JobView = { jobId?: string; token?: string; status: string; output?: string; error?: string };
 export default function ColoringStudio({ preview = true }: { preview?: boolean }) {
   const { data: session, isPending } = authClient.useSession();
   const [file,setFile] = useState<File|null>(null), [original,setOriginal] = useState("");
-  const [credits,setCredits] = useState<number|null>(null), [status,setStatus] = useState("idle"), [error,setError] = useState("");
+  const [credits,setCredits] = useState<number|null>(null), [status,setStatus] = useState("idle"), [error,setError] = useState<string | Error>("");
   const [result,setResult] = useState(""), [token,setToken] = useState("");
   const input = useRef<HTMLInputElement>(null), active = useRef(false), requestId = useRef("");
   const mounted = useRef(true);
@@ -51,7 +52,7 @@ export default function ColoringStudio({ preview = true }: { preview?: boolean }
         if(!mounted.current)return;
         setStatus(job.status);
         if(job.status==="succeeded"&&job.output){setResult(job.output);window.dispatchEvent(new Event("pixform:credits"));return;}
-        if(job.status==="failed"){sessionStorage.removeItem("pixform:coloring:request");setToken("");requestId.current="";throw new Error(job.error || "Generation failed. Reserved credits were returned.");}
+        if(job.status==="failed"){sessionStorage.removeItem("pixform:coloring:request");setToken("");requestId.current="";throw new JobFailure(job.error || "Generation failed. Reserved credits were returned.", job.jobId);}
         await new Promise(resolve=>setTimeout(resolve,2000));
         const response=await fetch("/api/jobs",{headers:{Authorization:`Bearer ${access}`},cache:"no-store"});
         const update=await response.json();
@@ -59,7 +60,7 @@ export default function ColoringStudio({ preview = true }: { preview?: boolean }
         job=update;
       }
       throw new Error("The model is taking longer than expected. Use Check request to continue without starting another generation.");
-    } catch(e) {if(mounted.current){setStatus("paused");setError(e instanceof Error?e.message:"Check this request again shortly.");}} finally {active.current=false;window.dispatchEvent(new Event("pixform:credits"));}
+    } catch(e) {if(mounted.current){setStatus("paused");setError(e instanceof Error ? e : "Check this request again shortly.");}} finally {active.current=false;window.dispatchEvent(new Event("pixform:credits"));}
   }
   async function download() {
     try { const response=await fetch("/api/download",{headers:{Authorization:`Bearer ${token}`}});if(!response.ok)throw new Error();const blob=await response.blob();const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="pixform-coloring-page.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000); } catch {setError("The download is unavailable or expired.");}
@@ -70,5 +71,5 @@ export default function ColoringStudio({ preview = true }: { preview?: boolean }
     <p className="slot-hint">Best with clear portraits, pets, and simple scenes. AI may simplify details and backgrounds. Night photos and busy scenes may produce poor results.</p>
     <button className="generate" disabled={(!file&&!token)||busy||isPending||!!result||!!session&&credits!==null&&credits<2&&!token} onClick={generate}>{busy?"Creating outlines…":token?"Check request":!session?"Sign in to generate · 2 credits":"Generate coloring page · 2 credits"}</button>
     <p className="availability">2 credits per image{credits!==null?` · ${credits} available`:" · 10 welcome credits with Google sign-in"}. <Link href="/pricing">See pricing</Link></p>
-    </div><div className="result-panel face-result"><div className="result-heading"><span>Your coloring page</span><span className="live-label">{result?"RESULT":"PREVIEW"}</span></div><div className={`result-canvas ${result?"complete":""}`}>{result?<img src={result} alt="Generated black-and-white coloring page" width={768} height={768}/>:busy?<div className="waiting" role="status"><span className="spinner" aria-hidden/><p>{status==="uploading"?"Preparing your photo":"Creating your coloring page"}</p><progress aria-label="Generating coloring page"/><small>Processing times vary. A checked request does not start another generation.</small></div>:<div className="empty-result"><p>Your photo.<br/><em>Ready to color.</em></p><small>Clean black outlines on white.</small></div>}</div><div className="result-actions">{result?<><button className="dark-button" onClick={download}>Download PNG ↓</button><button onClick={another}>Use another photo</button></>:<span>PNG download · Temporary storage</span>}</div></div></div>{error&&<p className="error" role="alert">{error}</p>}</div>;
+    </div><div className="result-panel face-result"><div className="result-heading"><span>Your coloring page</span><span className="live-label">{result?"RESULT":"PREVIEW"}</span></div><div className={`result-canvas ${result?"complete":""}`}>{result?<img src={result} alt="Generated black-and-white coloring page" width={768} height={768}/>:busy?<div className="waiting" role="status"><span className="spinner" aria-hidden/><p>{status==="uploading"?"Preparing your photo":"Creating your coloring page"}</p><progress aria-label="Generating coloring page"/><small>Processing times vary. A checked request does not start another generation.</small></div>:<div className="empty-result"><p>Your photo.<br/><em>Ready to color.</em></p><small>Clean black outlines on white.</small></div>}</div><div className="result-actions">{result?<><button className="dark-button" onClick={download}>Download PNG ↓</button><button onClick={another}>Use another photo</button></>:<span>PNG download · Temporary storage</span>}</div></div></div><JobError error={error} /></div>;
 }

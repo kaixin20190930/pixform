@@ -1,6 +1,22 @@
 "use client";
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { clearPixformTasks } from "@/lib/browser-job";
+
+export function SignOutButton() {
+  const [busy,setBusy]=useState(false),[error,setError]=useState("");
+  async function signOut() {
+    if (busy) return;
+    setBusy(true);setError("");
+    try {
+      const response=await authClient.signOut();
+      if(response.error) throw new Error("We couldn't sign you out. Please try again.");
+      try {clearPixformTasks(window.sessionStorage);} catch { /* Storage can be unavailable. */ }
+      window.location.replace("/");
+    } catch {setError("We couldn't sign you out. Please try again.");setBusy(false);}
+  }
+  return <div><button className="dark-button" onClick={signOut} disabled={busy}>{busy?"Signing out…":"Sign out"}</button>{error&&<p className="error" role="alert">{error}</p>}</div>;
+}
 
 export function SignInButton({ children="Sign in with Google" }: { children?:React.ReactNode }) {
   const {data}=authClient.useSession();
