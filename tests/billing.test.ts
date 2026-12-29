@@ -4,6 +4,24 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { pendingCheckoutAction, type PendingCheckout } from "../lib/billing/checkout.ts";
 import { stripeKeyLiveMode } from "../lib/billing/stripe-mode.ts";
+import { processStripeEvent } from "../lib/billing/webhook.ts";
+import type { Env } from "../lib/cloudflare.ts";
+import type Stripe from "stripe";
+
+test("paid subscription checkouts leave fulfillment to invoice.paid and payment checkouts still validate packs", async () => {
+  const env = {} as Env; // Subscription Checkout must not access Stripe or the ledger.
+  for (const type of ["checkout.session.completed", "checkout.session.async_payment_succeeded"] as const) {
+    const checkout = (mode: "subscription" | "payment", offerKey: string) => {
+      const metadata: Stripe.Metadata = { offerKey, pixformUserId: "u1", pixformOrderId: "o1" };
+      const session = { mode, payment_status: "paid", metadata } as Stripe.Checkout.Session;
+      return { type, data: { object: session } } as Stripe.Event;
+    };
+    for (const offer of ["pro_monthly_v1", "pro_yearly_v1"]) {
+      await processStripeEvent(env, checkout("subscription", offer));
+    }
+    await assert.rejects(processStripeEvent(env, checkout("payment", "pro_monthly_v1")), /CHECKOUT_METADATA_INVALID/);
+  }
+});
 
 test("full and restricted Stripe keys preserve live/test mode isolation",()=>{
   for (const prefix of ["sk", "rk"]) {

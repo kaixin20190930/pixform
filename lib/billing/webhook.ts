@@ -1,8 +1,8 @@
 import type Stripe from "stripe";
 import type { Env } from "../cloudflare";
-import { OFFERS, isOfferKey } from "./catalog";
-import { expireSubscriptionCredits, freezeAccount, grantCredits } from "./credits";
-import { offerPrice, stripeClient, stripeId } from "./stripe";
+import { OFFERS, isOfferKey } from "./catalog.ts";
+import { expireSubscriptionCredits, freezeAccount, grantCredits } from "./credits.ts";
+import { offerPrice, stripeClient, stripeId } from "./stripe.ts";
 
 async function userForCustomer(env: Env, customerId: string | null) {
   if (!customerId) return null;
@@ -77,7 +77,13 @@ async function syncSubscription(env: Env, subscription: Stripe.Subscription, del
 export async function processStripeEvent(env: Env, event: Stripe.Event) {
   const object = event.data.object;
   switch (event.type) {
-    case "checkout.session.completed": case "checkout.session.async_payment_succeeded": await fulfillPack(env,object as Stripe.Checkout.Session); break;
+    case "checkout.session.completed":
+    case "checkout.session.async_payment_succeeded": {
+      const session = object as Stripe.Checkout.Session;
+      // Subscription credits are granted exclusively by invoice.paid.
+      if (session.mode === "payment") await fulfillPack(env, session);
+      break;
+    }
     case "checkout.session.async_payment_failed": {
       const s=object as Stripe.Checkout.Session; if(s.metadata?.pixformOrderId) await env.DB.prepare("UPDATE billing_orders SET status='failed',updated_at=? WHERE id=?").bind(Date.now(),s.metadata.pixformOrderId).run(); break;
     }

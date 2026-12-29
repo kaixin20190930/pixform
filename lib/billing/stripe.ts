@@ -1,6 +1,6 @@
 import Stripe from "stripe";
 import type { Env } from "../cloudflare";
-import { OFFERS, type OfferKey } from "./catalog";
+import { OFFERS, type OfferKey } from "./catalog.ts";
 
 export function stripeClient(env: Env) {
   return new Stripe(env.STRIPE_SECRET_KEY!, { httpClient: Stripe.createFetchHttpClient() });
