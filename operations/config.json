@@ -2,7 +2,7 @@
   "product": "Pixform",
   "timezone": "Asia/Shanghai",
   "authorizedAt": "2026-11-17",
-  "authorization": "用户明确授权免费目录提交及合规社媒发布；不包含付费投放、新付费模型调用或真实付款。",
+  "authorization": "用户明确授权免费目录提交及合规社媒发布；不包含付费投放、新付费模型调用或真实付款。 2026-11-17 总控切换后，外链授权统一由总控执行；本产品线程保留产品开发、SEO 与既有合规社媒职责。",
   "sharedBacklinksRoot": "/Users/liukai/Documents/ChatGPT/新词侦探",
   "coordinationRoot": "/Users/liukai/Documents/ChatGPT/外链服务",
   "backlinks": {
@@ -10,10 +10,24 @@
     "lane": "shared",
     "dailyTime": "08:55",
     "dailyMaximum": 2,
-    "policy": "沿用共享系统现行资格、滚动配额、平台查重和原子预占；不复制 RapCraft 专用放宽规则。不以每日上限作为必须凑满的指标。",
-    "priorityPages": ["https://pixform.ai/face-swap", "https://pixform.ai/multiple-face-swap", "https://pixform.ai/"],
-    "secondaryPages": ["https://pixform.ai/photo-to-coloring-page", "https://pixform.ai/text-remover"],
-    "rules": ["原账本 pending/unknown/历史已投不能重投，换落地页也不能绕过去重", "只走官方免费入口；强制互链、付费、验证码或新增协议停对应动作", "回执、公开链接、可索引、Google 已收录、90 天存活分别记录", "nofollow 如实记录，不为了 dofollow 放宽质量标准", "提交不等于引用域增加；现有 2 个引用域仅为历史用户报告，当前值未知"]
+    "policy": "六产品外链统一由原总控管理，仅保留总控分发和验收两个子任务。Pixform 产品线程不独立提交目录、发外链邮件、创建 PR 或新增外链队列；只读核对历史、材料和未决动作。原资格、查重、授权与验收标准继续有效。",
+    "priorityPages": [
+      "https://pixform.ai/multiple-face-swap"
+    ],
+    "secondaryPages": [],
+    "rules": [
+      "原账本 pending/unknown/历史已投不能重投，换落地页也不能绕过去重",
+      "只走官方免费入口；强制互链、付费、验证码或新增协议停对应动作",
+      "回执、公开链接、可索引、Google 已收录、90 天存活分别记录",
+      "按最近一条证据核对公开页 HTTP 200、精确目标、dofollow 和来源可索引，未知不计合格。",
+      "账本公开记录、待审、合格来源域和 GSC 引用域分开统计。"
+    ],
+    "ownerThread": "01a1d817-5ce6-7c32-89b9-ae16a64bf775",
+    "localExecution": "disabled_controller_only",
+    "localReadOnly": true,
+    "handoffAt": "2026-11-17",
+    "focusNote": "2026-11-19 共享策略只接受新的多人换脸精确深链，不回退到首页或其他工具。保留历史申请与回执，禁止换目标重投。",
+    "source": "LinkOps / backlink-workbench (production D1)"
   },
   "social": {
     "dailyTime": "11:30",
@@ -21,20 +35,72 @@
     "newCommentsPerDayMaximum": 2,
     "profilePostsPerWeekMaximum": 2,
     "noProactiveLinksUntil": "2026-12-01",
-    "initialPlatforms": ["Reddit"],
-    "researchOnlyPlatforms": ["X", "Medium", "DEV"],
-    "excluded": ["Hacker News 发布", "Product Hunt 重发", "私信拉客", "多账号互动或刷票", "禁 AI 文本社区的起草或发布"],
-    "rules": ["发布前读当前官方社区完整规则、置顶、原帖及既有答案；AI 内容与 AI 辅助文本分别核查", "先查共用账号历史和锁，沿用既有 social_media 协调流程认领，不新增第二发布账本", "两条新评论上限按同账号当天全部产品累计；其他产品已用完时只做跟进和准备", "个人主页每周两篇是同账号累计上限，排队与 RapCraft 等产品协调，不另加两篇", "既有个人主页 community doesn't exist 阻塞不重试，等待恢复证据；阻塞只影响该动作", "2026-11-17 至 11-30 不主动附产品链接；之后仍须规则允许并披露与 Pixform 的关系", "没有实际操作证据不声称试用结果；照片需有公开使用权，去除账号、邮箱和账本隐私", "没有合适问题可以零发布；访问受限与零机会分开，不填假零", "发出结果不明记 unknown，先回查原动作，绝不机械重试"]
+    "initialPlatforms": [
+      "Reddit"
+    ],
+    "researchOnlyPlatforms": [
+      "X",
+      "Medium",
+      "DEV"
+    ],
+    "excluded": [
+      "Hacker News 发布",
+      "Product Hunt 重发",
+      "私信拉客",
+      "多账号互动或刷票",
+      "禁 AI 文本社区的起草或发布"
+    ],
+    "rules": [
+      "发布前读当前官方社区完整规则、置顶、原帖及既有答案；AI 内容与 AI 辅助文本分别核查",
+      "先查共用账号历史和锁，沿用既有 social_media 协调流程认领，不新增第二发布账本",
+      "两条新评论上限按同账号当天全部产品累计；其他产品已用完时只做跟进和准备",
+      "个人主页每周两篇是同账号累计上限，排队与 RapCraft 等产品协调，不另加两篇",
+      "既有个人主页 community doesn't exist 阻塞不重试，等待恢复证据；阻塞只影响该动作",
+      "2026-11-17 至 11-30 不主动附产品链接；之后仍须规则允许并披露与 Pixform 的关系",
+      "没有实际操作证据不声称试用结果；照片需有公开使用权，去除账号、邮箱和账本隐私",
+      "没有合适问题可以零发布；访问受限与零机会分开，不填假零",
+      "发出结果不明记 unknown，先回查原动作，绝不机械重试"
+    ],
+    "controllerThread": "01a1a1e3-6aad-7242-b2b5-e88e137d3062",
+    "executorThread": "01a1a0cc-7855-7262-ae93-3ec4fa420068",
+    "idleDelegation": {
+      "authorizedAt": "2026-12-30",
+      "thread": "01a15a0e-2169-75f2-9583-28e2d64e5ad5",
+      "scope": "用户仅授权当前 Pixform 对话在总控无派单且无占用时，按原锁机制代管 Pixform Reddit 派卡和执行。其他产品、其他平台和目录外链不在此授权内。",
+      "steps": [
+        "每轮先读总控和 social_media 的最新结果、当前任务及同一动作的历史。总控原卡优先。只在 ACTIVE_JOBS 为空、排班启用且 allowed_product 为 null、无锁且无 active claim、无同动作在途或不明回执时，才可临时代管。任何冲突即停，不抢占或改他人分配。",
+        "首次只读核验现有身份、历史和共享额度。以后只为有新证据的必要核验或已合规的具体候选派卡。已知登录或平台阻塞没有恢复证据不重复尝试。不得换号、注册或绕过验证。",
+        "按共享规范在 coordination/tasks 留独立卡，executor 与 beneficiary 都为 pixform，delegatedBy 为本对话 thread，平台 reddit.com。每个资产与动作去重，先 task_cards.py check，再复核空闲，写 ACTIVE_JOBS 和临时 pixform 排班，记 transitions。control.py claim 使用 owner=pixform、channel=browser，认领成功再操作。verify_existing 只配 verify，不能发布。",
+        "发布需另有具体原帖的 publish_asset 卡，先核实共享账号登记、当日额度、平台及社区规则和授权，任一不确定就停止。不得重发或把草稿计为发布。",
+        "不论完成或受阻都留独立结果和证据并验证回执。已有占用用 control.py finish 结清，检查无残留，仅撤自己的卡和临时排班。未知结果先核实，禁止覆盖其他任务。"
+      ]
+    }
   },
   "runbook": [
-    "运行 npm run ops:refresh，读取原外链账本并生成本地看板；缺库或读取失败如实报错，不显示为零。",
-    "外链由原 08:55 总控执行。本任务只核对材料、待审和阻塞，不再创建提交队列或分发任务。",
-    "社媒先读外链服务 AGENTS.md、coordination/RULES.md、OPERATING_MODEL.md、ACTIVE_JOBS.json 与账号历史；通过现有 task_cards.py check 和 control.py claim 的协调后才操作共享浏览器/发布。无可用合法认领路径则保留草稿并记录阻塞，不绕过锁。",
+    "运行 npm run ops:refresh，分别读取 LinkOps 与 Pixform 生产 D1 和社媒排班。某一路不可读时标为不可用，继续其余检查，不回退旧库。",
+    "全部外链动作归总控线程 01a1d817-5ce6-7c32-89b9-ae16a64bf775；本任务仅只读核对历史、材料、待审和阻塞，不独立申请目录、发外链邮件、创建外链 PR 或提交/分发队列。已发送或结果不明的动作保留原回执，禁止重发；不修改总账。",
+    "先看 ACTIVE_JOBS 的最新委派，原总控卡由 social_media 处理。仅在共享系统空闲时按 social.idleDelegation 代管 Pixform Reddit。只读卡禁止发布，卡已结案不得重跑。",
+    "经营数据按 UTC 最近 7、28 和前 28 个完整自然日汇总。团队名单由 PIXFORM_TEAM_EMAILS 或本机 .env.ops.local 提供，逗号分隔。缺少名单不推断业务指标。",
     "扫描最近 72 小时相关问题，必要时扩到 7 天；选择至多两条能补充具体方法的讨论。候选社区须当天核规则，名单不代表允许推广。",
     "发布前把规则证据、原帖、正文、账号、素材权利证据及协调卡写入 .cache/operations/runs/YYYY-MM-DD.json；发布后立即补原始回执、直链、实际时间、公开可见状态。正文与证据不得含密钥或会话。",
     "使用 npm run ops:record -- /absolute/path/event.json 追加社媒事件。该记录是本地索引，统一协调系统仍是外部动作权威；同一事件 ID 不重复写入。pending/unknown 后续用新事件 ID 引用原 ID 更新核验，不能重发。",
     "周五同一次任务复盘：实际直链、删除/审核状态、实质追问、可读取的引荐访问与工具使用；不可读记 unknown。日常不解读 SEO 排名，继续沿用原 09:15 SEO 任务。",
     "仅实际发布、重要状态变化、需要用户处理的具体阻塞通知；无变化保持安静。"
   ],
-  "sources": ["/Users/liukai/Documents/ChatGPT/ai rap/outputs/reddit-operations-playbook.md", "/Users/liukai/Documents/ChatGPT/新词侦探/README.md", "/Users/liukai/Documents/ChatGPT/外链服务/coordination/RULES.md"]
+  "sources": [
+    "/Users/liukai/Documents/ChatGPT/ai rap/outputs/reddit-operations-playbook.md",
+    "/Users/liukai/Documents/ChatGPT/新词侦探/README.md",
+    "/Users/liukai/Documents/ChatGPT/外链服务/coordination/RULES.md"
+  ],
+  "productUpdates": {
+    "updatedAt": "2026-11-21",
+    "canonicalFaceSwapUrl": "https://pixform.ai/multiple-face-swap",
+    "retiredFaceSwapUrl": "https://pixform.ai/face-swap",
+    "redirectStatus": 301,
+    "note": "2026-11-19已上线换脸URL合并，使用Multiple Face Swap支持选择一至五张脸。2026-11-20已上线AI Clothes Swap，单个成人上衣预览每张10 credits；既有工具费率不变。更新材料供原总控读取，旧申请不重投，新工具不另建外链队列。",
+    "clothesSwapUrl": "https://pixform.ai/ai-clothes-swap",
+    "clothesSwapCredits": 10,
+    "clothesSwapLaunchedAt": "2026-11-20",
+    "clothesSwapEvidence": "docs/CLOTHES_SWAP_PRODUCTION_ACCEPTANCE_2026-11-20.json"
+  }
 }
