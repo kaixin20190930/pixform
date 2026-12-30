@@ -7,14 +7,14 @@ import { parseEnv } from 'node:util';
 function query(database, config, sql) {
   try {
     const output = execFileSync('node_modules/.bin/wrangler', [
-      'd1', 'execute', database, '--config', config, '--remote', '--json', '--command', sql,
+      'd1', 'execute', database, '--profile', 'pixform-ops', '--config', config, '--remote', '--json', '--command', sql,
     ], { encoding: 'utf8', timeout: 45000, stdio: ['ignore', 'pipe', 'pipe'],
       env: { ...process.env, WRANGLER_LOG_SANITIZE: 'true', WRANGLER_SEND_METRICS: 'false',
         WRANGLER_LOG_PATH: path.resolve('.cache/operations/wrangler') } });
     const [result] = JSON.parse(output);
     if (result?.success && Array.isArray(result.results)) return result.results;
   } catch { /* Wrangler errors may contain the full SQL. */ }
-  throw new Error(`无法读取 ${database} 生产 D1，请检查 Wrangler 登录、配置与查询权限`);
+  throw new Error(`无法读取 ${database} 生产 D1，请检查 Wrangler 的 pixform-ops 配置、续期和 D1 权限`);
 }
 
 export function backlinks(config) {
